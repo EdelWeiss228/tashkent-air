@@ -2,13 +2,18 @@
 """Веб-интерфейс: поле PM2.5 Ташкента и оптимальное размещение новых датчиков.
 
 Сервер на стандартной библиотеке (ThreadingHTTPServer) + numpy/scipy.
+Домен расчётов — границы города Ташкента (OpenStreetMap relation 2216724),
+точки сетки и кандидаты отбираются внутри полигона города.
+
 Отдаёт статическую страницу с Leaflet и JSON API:
 
   GET /api/meta   — параметры снимка, станции, границы, defaults
   GET /api/state  — поле PM2.5, дисперсия и размещение для (k, s, lam, refine)
 
-Жадный выбор кэшируется по (s, lam) до K_MAX точек, поэтому изменение k
-отдаётся мгновенно; уточнение L-BFGS-B считается по запросу и тоже кэшируется.
+Жадный выбор кэшируется по (s, lam) и наращивается инкрементально (rank-one
+обновления), без искусственного ограничения на k: доступно до числа
+кандидатов в границах города. Уточнение L-BFGS-B считается по запросу,
+кэшируется и использует аналитический градиент.
 """
 
 from __future__ import annotations
@@ -33,6 +38,13 @@ from scipy.optimize import minimize
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from domain import (  # noqa: E402
+    boundary_bounds_km,
+    geojson_polygons,
+    load_boundary,
+    points_in_polygons,
+    project_boundary,
+)
 from rbf import (  # noqa: E402
     KM_PER_DEG_LAT,
     KM_PER_DEG_LON,
@@ -48,15 +60,14 @@ DATA_DIR = ROOT / "data" / "processed"
 STATIC_DIR = ROOT / "web" / "static"
 SNAPSHOT_FILE = "snapshot_daily_2026-12-09_2026-12-15.csv"
 
-K_MAX = 15
 DEFAULT_K = 5
 DEFAULT_S = 5.75
 DEFAULT_LAM = 0.001
 S_MIN, S_MAX = 1.0, 100.0
 LAM_MIN, LAM_MAX = 1e-8, 1.0
 
-PAD_KM = 1.5
-GRID_OPT = 60
+DOMAIN_PAD_KM = 0.3
+GRID_OPT = 80
 GRID_FIELD = 100
 CAND_STEP = 2
 REFINE_MAXITER = 200
@@ -64,6 +75,76 @@ REFINE_MAXITER = 200
 
 def clamp(v: float, lo: float, hi: float) -> float:
     return max(lo, min(hi, v))
+
+
+class _GreedyCursor:
+    """Инкрементальное состояние точного жадного выбора.
+
+    Хранит A^{-1} дизайна, условные ковариации и остатки поля на кандидатах,
+    поэтому каждый следующий шаг стоит O(N²C + C·M), а не пересчёт с нуля.
+    """
+
+    def __init__(self, model: "Model", s: float, lam: float) -> None:
+        self.key = (s, lam)
+        self.model = model
+        self.s = s
+        self.lam = lam
+        xy = model.xy
+        grid = model.opt_grid  # только точки внутри границы города
+        n = len(xy)
+        M = len(grid)
+
+        A = kernel(xy, xy, s) + lam * np.eye(n)
+        cf = cho_factor(A, lower=True)
+        self.Ainv = cho_solve(cf, np.eye(n))
+        B = kernel(xy, grid, s)
+        v = self.Ainv @ B
+
+        self.avail = model.candidates.copy()
+        self.Kdc = kernel(xy, self.avail, s)
+        self.Diff = kernel(self.avail, grid, s) - self.Kdc.T @ v
+        self.sden = 1.0 + lam - np.sum(self.Kdc * (self.Ainv @ self.Kdc), axis=0)
+        self.history = [float(M - np.sum(B * v))]
+        self.chosen: list[np.ndarray] = []
+
+    def extend(self, k_needed: int) -> None:
+        while len(self.chosen) < k_needed and len(self.avail) > 0:
+            dec = np.sum(self.Diff * self.Diff, axis=1) / np.maximum(self.sden, 1e-18)
+            best = int(np.argmax(dec))
+            self.chosen.append(self.avail[best].copy())
+            self.history.append(self.history[-1] - float(dec[best]))
+
+            b_star = self.Kdc[:, best].copy()
+            schn = max(float(self.sden[best]), 1e-15)
+            yrow = self.Diff[best] / schn
+            a = self.Ainv @ b_star
+
+            mask = np.ones(len(self.avail), dtype=bool)
+            mask[best] = False
+            self.avail = self.avail[mask]
+            self.Kdc = self.Kdc[:, mask]
+            self.Diff = self.Diff[mask]
+            self.sden = self.sden[mask]
+            if len(self.avail) == 0:
+                break
+
+            cov = (
+                kernel(self.avail, self.chosen[-1][None, :], self.s)[:, 0]
+                - self.Kdc.T @ a
+            )
+            self.Diff -= cov[:, None] * yrow[None, :]
+            self.sden -= cov * cov / schn
+
+            N = self.Ainv.shape[0]
+            Ainv_new = np.empty((N + 1, N + 1))
+            Ainv_new[:N, :N] = self.Ainv + np.outer(a, a) / schn
+            Ainv_new[:N, N] = -a / schn
+            Ainv_new[N, :N] = -a / schn
+            Ainv_new[N, N] = 1.0 / schn
+            self.Ainv = Ainv_new
+
+            newrow = kernel(self.chosen[-1][None, :], self.avail, self.s)[0]
+            self.Kdc = np.vstack([self.Kdc, newrow[None, :]])
 
 
 class Model:
@@ -103,19 +184,33 @@ class Model:
             for r in rows
         ]
 
-        # домен оптимизации: bbox станций + 1.5 км
-        self.xmin = float(self.xy[:, 0].min() - PAD_KM)
-        self.xmax = float(self.xy[:, 0].max() + PAD_KM)
-        self.ymin = float(self.xy[:, 1].min() - PAD_KM)
-        self.ymax = float(self.xy[:, 1].max() + PAD_KM)
+        # домен: официальная граница города Ташкента (OSM relation 2216724)
+        self.boundary_geojson, self.boundary_meta = load_boundary()
+        self.boundary_polygons_lonlat = geojson_polygons(self.boundary_geojson)
+        self.polygons_xy = project_boundary(
+            self.boundary_polygons_lonlat, lat0, lon0
+        )
+        self.xmin, self.xmax, self.ymin, self.ymax = boundary_bounds_km(
+            self.polygons_xy, DOMAIN_PAD_KM
+        )
 
-        self.opt_grid, self.opt_shape = self._make_grid(GRID_OPT)
-        self.field_grid, self.field_shape = self._make_grid(GRID_FIELD)
-        self.candidates = self.opt_grid.reshape(GRID_OPT, GRID_OPT, 2)[
+        self.opt_grid_full, self.opt_shape = self._make_grid(GRID_OPT)
+        self.opt_mask = points_in_polygons(self.opt_grid_full, self.polygons_xy)
+        self.opt_grid = self.opt_grid_full[self.opt_mask]
+
+        self.field_grid_full, self.field_shape = self._make_grid(GRID_FIELD)
+        self.field_mask = points_in_polygons(self.field_grid_full, self.polygons_xy)
+
+        cand_full = self.opt_grid_full.reshape(GRID_OPT, GRID_OPT, 2)[
             ::CAND_STEP, ::CAND_STEP
         ].reshape(-1, 2)
+        self.candidates = cand_full[
+            points_in_polygons(cand_full, self.polygons_xy)
+        ]
 
+        self.k_max = int(len(self.candidates))
         self.greedy_cache: dict[tuple[float, float], dict] = {}
+        self.active_greedy: _GreedyCursor | None = None
         self.refine_cache: dict[tuple[float, float, int], dict] = {}
         self.lock = threading.RLock()
 
@@ -153,72 +248,82 @@ class Model:
         lam_n = float(f"{clamp(float(lam), LAM_MIN, LAM_MAX):.6g}")
         return s_n, lam_n
 
-    def get_greedy(self, s: float, lam: float) -> dict:
+    def get_greedy(self, s: float, lam: float, k_needed: int) -> dict:
         s_n, lam_n = self.normalize_params(s, lam)
         key = (s_n, lam_n)
+        k_needed = int(clamp(int(k_needed), 1, self.k_max))
         with self.lock:
-            cached = self.greedy_cache.get(key)
-            if cached is not None:
-                return cached
+            entry = self.greedy_cache.get(key)
+            if entry is None:
+                t0 = time.time()
+                Phi = kernel(self.xy, self.xy, s_n)
+                loo_rmse = float(loo_tikhonov(Phi, self.y, np.array([lam_n]))[0])
+                entry = {
+                    "s_km": s_n,
+                    "lambda": lam_n,
+                    "loo_rmse": loo_rmse,
+                    "chosen": np.empty((0, 2)),
+                    "history": [],
+                    "compute_s": 0.0,
+                }
+                print(
+                    f"[greedy] новая пара s={s_n:g} км, λ={lam_n:.4g}: "
+                    f"LOO RMSE={loo_rmse:.4f}, {time.time() - t0:.2f} c",
+                    flush=True,
+                )
+            if len(entry["history"]) > k_needed:
+                return entry
 
-        t_start = time.time()
-        Phi = kernel(self.xy, self.xy, s_n)
-        loo_rmse = float(loo_tikhonov(Phi, self.y, np.array([lam_n]))[0])
-        chosen, history = self._run_greedy(s_n, lam_n)
-        entry = {
-            "s_km": s_n,
-            "lambda": lam_n,
-            "loo_rmse": loo_rmse,
-            "chosen": chosen,
-            "history": history,
-            "compute_s": time.time() - t_start,
-        }
-        with self.lock:
-            if len(self.greedy_cache) >= 24:
-                self.greedy_cache.pop(next(iter(self.greedy_cache)))
+            t_start = time.time()
+            if self.active_greedy is not None and self.active_greedy.key == key:
+                cursor = self.active_greedy
+            else:
+                cursor = _GreedyCursor(self, s_n, lam_n)
+                self.active_greedy = cursor
+            cursor.extend(k_needed)
+            entry["chosen"] = np.asarray(cursor.chosen, dtype=float)
+            entry["history"] = list(cursor.history)
+            entry["compute_s"] = entry.get("compute_s", 0.0) + time.time() - t_start
             self.greedy_cache[key] = entry
-        print(
-            f"[greedy] s={s_n:g} км, λ={lam_n:.4g}: LOO RMSE={loo_rmse:.4f}, "
-            f"Σσ²={history[0]:.2f}->{history[K_MAX]:.2f}, {entry['compute_s']:.2f} c",
-            flush=True,
-        )
-        return entry
+            while len(self.greedy_cache) > 24:
+                victim = next(k for k in self.greedy_cache if k != key)
+                self.greedy_cache.pop(victim)
+            print(
+                f"[greedy] s={s_n:g} км, λ={lam_n:.4g}: k={len(cursor.chosen)}, "
+                f"Σσ²={cursor.history[0]:.2f}->{cursor.history[k_needed]:.2f}, "
+                f"{entry['compute_s']:.2f} c",
+                flush=True,
+            )
+            return entry
 
-    def _run_greedy(self, s: float, lam: float):
-        """Точный жадный выбор K_MAX точек (rank-one формула прироста)."""
-        design = self.xy.copy()
-        avail = self.candidates.copy()
+    def _refine_fg(self, z: np.ndarray, k: int, s: float, lam: float):
+        """Значение Σσ² и аналитический градиент по новым точкам."""
+        pts = z.reshape(k, 2)
+        design = np.vstack([self.xy, pts])
+        N = len(design)
         M = len(self.opt_grid)
-        chosen = []
 
-        A = kernel(design, design, s) + lam * np.eye(len(design))
-        B = kernel(design, self.opt_grid, s)
+        Kdd = kernel(design, design, s)
+        A = Kdd + lam * np.eye(N)
+        Kdg = kernel(design, self.opt_grid, s)
         cf = cho_factor(A, lower=True)
-        v0 = cho_solve(cf, B)
-        history = [float(M - np.sum(B * v0))]
+        W = cho_solve(cf, Kdg)
+        f = float(M - np.sum(Kdg * W))
 
-        for _ in range(K_MAX):
-            if len(avail) == 0:
-                break
-            Kdc = kernel(design, avail, s)
-            H = kernel(avail, self.opt_grid, s)
-            Q = cho_solve(cf, Kdc)
-            sden = 1.0 + lam - np.sum(Kdc * Q, axis=0)
-            diff = H - Q.T @ B
-            dec = np.sum(diff * diff, axis=1) / sden
-            best = int(np.argmax(dec))
-            best_xy = avail[best].copy()
-            chosen.append(best_xy)
-            design = np.vstack([design, best_xy])
-            avail = np.delete(avail, best, axis=0)
+        # S = A^{-1} B B^T A^{-1} = W W^T
+        S = W @ W.T
+        KW = Kdg * W
+        sumKW = KW.sum(axis=1)
+        weighted_grid = KW @ self.opt_grid
+        term1 = sumKW[:, None] * design - weighted_grid
 
-            A = kernel(design, design, s) + lam * np.eye(len(design))
-            B = kernel(design, self.opt_grid, s)
-            cf = cho_factor(A, lower=True)
-            v = cho_solve(cf, B)
-            history.append(float(M - np.sum(B * v)))
+        SK = S * Kdd
+        np.fill_diagonal(SK, 0.0)
+        rowsum = SK.sum(axis=1)
+        term2 = -(rowsum[:, None] * design - SK @ design)
 
-        return np.asarray(chosen), np.asarray(history)
+        grad = (2.0 / (s * s)) * (term1 + term2)
+        return f, grad[len(self.xy):].ravel()
 
     def get_refined(self, s: float, lam: float, k: int, greedy: dict) -> dict:
         s_n, lam_n = self.normalize_params(s, lam)
@@ -231,18 +336,15 @@ class Model:
         t_start = time.time()
         init = greedy["chosen"][:k]
 
-        def obj(z):
-            pts = z.reshape(k, 2)
-            design = np.vstack([self.xy, pts])
-            return float(variance_field(design, self.opt_grid, s_n, lam_n).sum())
-
         bounds = [
             (self.xmin, self.xmax),
             (self.ymin, self.ymax),
         ] * k
         res = minimize(
-            obj,
+            self._refine_fg,
             init.ravel(),
+            args=(k, s_n, lam_n),
+            jac=True,
             method="L-BFGS-B",
             bounds=bounds,
             options={"maxiter": REFINE_MAXITER, "ftol": 1e-10},
@@ -288,8 +390,8 @@ class Model:
     def state(self, k: int, s: float, lam: float, refine: bool) -> dict:
         s_n, lam_n = self.normalize_params(s, lam)
         t_start = time.time()
-        greedy = self.get_greedy(s_n, lam_n)
-        k = int(clamp(int(k), 1, K_MAX))
+        k = int(clamp(int(k), 1, self.k_max))
+        greedy = self.get_greedy(s_n, lam_n, k)
         hist = greedy["history"]
 
         greedy_pts = greedy["chosen"][:k]
@@ -305,28 +407,26 @@ class Model:
         # поле PM2.5 при текущих s, λ
         Phi = kernel(self.xy, self.xy, s_n)
         w = solve_tikhonov_qr(Phi, self.y, lam_n)
-        field_vals = kernel(self.field_grid, self.xy, s_n) @ w
+        field_vals = kernel(self.field_grid_full, self.xy, s_n) @ w
+        field_inside = field_vals[self.field_mask]
 
         # апостериорная дисперсия после добавления активных точек
         design = np.vstack([self.xy, active_pts])
-        var_vals = variance_field(design, self.opt_grid, s_n, lam_n)
+        var_vals = variance_field(design, self.opt_grid_full, s_n, lam_n)
         var_show = np.clip(var_vals, 0.0, None)
+        var_inside = var_show[self.opt_mask]
 
         # границы картинок
         b = self.bounds()
         field_np = np.asarray(field_vals, dtype=float)
         var_np = np.asarray(var_show, dtype=float)
 
-        points = [
-            self._point_info(p, i) for i, p in enumerate(active_pts)
-        ]
-        greedy_points = [
-            self._point_info(p, i) for i, p in enumerate(greedy_pts)
-        ]
+        points = [self._point_info(p, i) for i, p in enumerate(active_pts)]
+        greedy_points = [self._point_info(p, i) for i, p in enumerate(greedy_pts)]
 
         out = {
             "k": k,
-            "k_max": K_MAX,
+            "k_max": self.k_max,
             "s_km": s_n,
             "lambda": lam_n,
             "refine": {
@@ -361,8 +461,8 @@ class Model:
                 "lat_max": b["lat_max"],
                 "lon_min": b["lon_min"],
                 "lon_max": b["lon_max"],
-                "min": round(float(field_np.min()), 3),
-                "max": round(float(field_np.max()), 3),
+                "min": round(float(field_inside.min()), 3),
+                "max": round(float(field_inside.max()), 3),
                 "values": np.round(field_np, 3).tolist(),
             },
             "variance": {
@@ -372,8 +472,8 @@ class Model:
                 "lat_max": b["lat_max"],
                 "lon_min": b["lon_min"],
                 "lon_max": b["lon_max"],
-                "min": round(float(var_np.min()), 6),
-                "max": round(float(var_np.max()), 6),
+                "min": round(float(var_inside.min()), 6),
+                "max": round(float(var_inside.max()), 6),
                 "values": np.round(var_np, 6).tolist(),
             },
             "compute_ms": round((time.time() - t_start) * 1000.0, 1),
@@ -386,7 +486,7 @@ class Model:
             "snapshot": self.snapshot,
             "n_stations": len(self.stations),
             "k_default": DEFAULT_K,
-            "k_max": K_MAX,
+            "k_max": self.k_max,
             "s_default": DEFAULT_S,
             "s_min": S_MIN,
             "s_max": S_MAX,
@@ -396,9 +496,22 @@ class Model:
             "grid": {
                 "opt": GRID_OPT,
                 "field": GRID_FIELD,
-                "pad_km": PAD_KM,
-                "candidates": int(len(self.candidates)),
+                "candidates": self.k_max,
+                "inside_points": int(self.opt_mask.sum()),
             },
+            "domain": {
+                "name": self.boundary_meta.get("display_name", "Toshkent"),
+                "source": self.boundary_meta.get("source"),
+                "osm_type": self.boundary_meta.get("osm_type"),
+                "osm_id": self.boundary_meta.get("osm_id"),
+                "licence": self.boundary_meta.get("licence"),
+                "pad_km": DOMAIN_PAD_KM,
+                "opt_grid": GRID_OPT,
+                "field_grid": GRID_FIELD,
+                "candidates": self.k_max,
+                "inside_points": int(self.opt_mask.sum()),
+            },
+            "boundary": self.boundary_geojson,
             "bounds": b,
             "stations": self.stations,
             "default_rmse_reference": 4.9177,
@@ -506,7 +619,14 @@ class Handler(BaseHTTPRequestHandler):
             self._serve_static(rel)
             return
         if path == "/api/health":
-            self._send_json({"ok": True, "snapshot": MODEL.snapshot})
+            self._send_json(
+                {
+                    "ok": True,
+                    "snapshot": MODEL.snapshot,
+                    "k_max": MODEL.k_max,
+                    "domain": "tashkent_city_boundary",
+                }
+            )
             return
         if path == "/api/meta":
             self._send_json(MODEL.meta())
@@ -521,11 +641,21 @@ class Handler(BaseHTTPRequestHandler):
             except (TypeError, ValueError) as e:
                 self._send_json({"error": f"Некорректные параметры: {e}"}, 400)
                 return
-            if not (1 <= k <= K_MAX):
-                self._send_json({"error": f"k должно быть целым в диапазоне 1..{K_MAX}"}, 400)
+            if not (1 <= k <= MODEL.k_max):
+                self._send_json(
+                    {
+                        "error": (
+                            f"k должно быть целым в диапазоне 1..{MODEL.k_max} "
+                            "(число кандидатов в границах города)"
+                        )
+                    },
+                    400,
+                )
                 return
             if not (S_MIN <= s <= S_MAX) or not math.isfinite(s):
-                self._send_json({"error": f"s должно быть в диапазоне {S_MIN:g}..{S_MAX:g} км"}, 400)
+                self._send_json(
+                    {"error": f"s должно быть в диапазоне {S_MIN:g}..{S_MAX:g} км"}, 400
+                )
                 return
             if not (LAM_MIN <= lam <= LAM_MAX) or not math.isfinite(lam):
                 self._send_json(
@@ -558,11 +688,14 @@ def main() -> None:
     MODEL = Model()
     print(
         f"Данные: {len(MODEL.stations)} станций, снимок {MODEL.snapshot}; "
-        f"сетка оптимизации {GRID_OPT}×{GRID_OPT}, поле {GRID_FIELD}×{GRID_FIELD}",
+        f"домен: границы Ташкента (OSM {MODEL.boundary_meta.get('osm_type')} "
+        f"{MODEL.boundary_meta.get('osm_id')}), "
+        f"сетка {GRID_OPT}×{GRID_OPT}, внутри границы {int(MODEL.opt_mask.sum())} точек, "
+        f"кандидатов {MODEL.k_max}, поле {GRID_FIELD}×{GRID_FIELD}",
         flush=True,
     )
     if not args.no_warm:
-        MODEL.get_greedy(DEFAULT_S, DEFAULT_LAM)
+        MODEL.get_greedy(DEFAULT_S, DEFAULT_LAM, DEFAULT_K)
         print(f"Прогрев кэша за {time.time() - t0:.2f} c", flush=True)
 
     server = ThreadingHTTPServer((args.host, args.port), Handler)

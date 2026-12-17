@@ -25,12 +25,12 @@
       <div class="control-head">
         <label for="k-range">Количество новых датчиков</label>
         <div class="num-wrap">
-          <input id="k-number" type="number" min="1" max="15" step="1" value="5" class="num-input" aria-label="Количество новых датчиков">
+          <input id="k-number" type="number" min="1" step="1" value="5" class="num-input" aria-label="Количество новых датчиков">
           <span class="num-suffix">шт.</span>
         </div>
       </div>
-      <input id="k-range" type="range" min="1" max="15" step="1" value="5" class="range range-accent">
-      <div class="hint">Жадный выбор по минимуму суммарной дисперсии Σσ²(x); карта обновляется сразу.</div>
+      <input id="k-range" type="range" min="1" max="100" step="1" value="5" class="range range-accent">
+      <div class="hint">Жадный выбор по минимуму суммарной дисперсии Σσ²(x) в границах Ташкента; карта обновляется сразу.</div>
 
       <div class="divider"></div>
 
@@ -118,7 +118,8 @@
     </section>
 
     <footer class="sidebar-footer">
-      Источник: IQAir, снимок 9–15.12.2026, 67 станций после чистки.
+      Источник данных: IQAir, снимок 9–15.12.2026, 67 станций после чистки.
+      Домен — границы Ташкента (© OpenStreetMap contributors, ODbL).
       PM2.5 в мкг/м³. Расчёт на сервере в реальном времени.
     </footer>
   </aside>

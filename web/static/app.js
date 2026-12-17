@@ -150,11 +150,33 @@
     }).addTo(map);
 
     state.map = map;
+    state.boundaryLayer = L.layerGroup().addTo(map);
     state.stationLayer = L.layerGroup().addTo(map);
     state.greedyLayer = L.layerGroup().addTo(map);
     state.newLayer = L.layerGroup().addTo(map);
     state.stationMarkers = [];
+    renderBoundary();
     renderStations();
+  }
+
+  function renderBoundary() {
+    if (!state.meta || !state.map || !state.boundaryLayer) return;
+    state.boundaryLayer.clearLayers();
+    const b = state.meta.boundary;
+    if (!b || !b.coordinates) return;
+    const polys = b.type === 'Polygon' ? [b.coordinates] : b.coordinates;
+    for (const poly of polys) {
+      const rings = poly.map(ring => ring.map(c => [c[1], c[0]]));
+      L.polygon(rings, {
+        color: '#38bdf8',
+        weight: 1.4,
+        opacity: 0.9,
+        fill: false,
+        dashArray: '4 4',
+        interactive: false
+      }).addTo(state.boundaryLayer);
+    }
+    state.boundaryLayer.eachLayer(l => { if (l.bringToFront) l.bringToFront(); });
   }
 
   function currentFieldDomain() {
@@ -286,6 +308,7 @@
       }
     }
     ctx.putImageData(img, 0, 0);
+    clipCanvasToBoundary(ctx, layer, w, h);
 
     state.overlay = L.imageOverlay(
       canvas.toDataURL('image/png'),
@@ -293,6 +316,37 @@
       { opacity: type === 'field' ? 0.82 : 0.86, interactive: false }
     ).addTo(state.map);
     state.overlayKey = key;
+    if (state.boundaryLayer) {
+      state.boundaryLayer.eachLayer(l => { if (l.bringToFront) l.bringToFront(); });
+    }
+    if (state.stationLayer) {
+      state.stationLayer.eachLayer(l => { if (l.bringToFront) l.bringToFront(); });
+    }
+  }
+
+  function clipCanvasToBoundary(ctx, layer, w, h) {
+    const b = state.meta && state.meta.boundary;
+    if (!b || !b.coordinates) return;
+    const polys = b.type === 'Polygon' ? [b.coordinates] : b.coordinates;
+    const lonSpan = Math.abs(layer.lon_max - layer.lon_min) || 1;
+    const latSpan = Math.abs(layer.lat_max - layer.lat_min) || 1;
+    const px = lon => ((lon - layer.lon_min) / lonSpan) * w;
+    const py = lat => ((layer.lat_max - lat) / latSpan) * h;
+    ctx.save();
+    ctx.beginPath();
+    for (const poly of polys) {
+      for (const ring of poly) {
+        for (let i = 0; i < ring.length; i++) {
+          const x = px(ring[i][0]), y = py(ring[i][1]);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      }
+    }
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.fillStyle = '#fff';
+    ctx.fill('evenodd');
+    ctx.restore();
   }
 
   function renderNewPoints() {
@@ -411,8 +465,16 @@
     }
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    for (const tick of [0, 5, 10, maxK]) {
-      if (tick > maxK) continue;
+    const rawStep = Math.max(1, maxK / 5);
+    const pow10 = Math.pow(10, Math.floor(Math.log10(rawStep)));
+    const tickStep = [1, 2, 5, 10].map(m => m * pow10).find(v => v >= rawStep) || pow10 * 10;
+    const ticks = [];
+    for (let t = 0; t <= maxK; t += tickStep) ticks.push(t);
+    if (ticks[ticks.length - 1] !== maxK) {
+      if (maxK - ticks[ticks.length - 1] < tickStep * 0.35) ticks.pop();
+      ticks.push(maxK);
+    }
+    for (const tick of ticks) {
       ctx.fillStyle = '#6f86a3';
       ctx.fillText(String(tick), xOf(tick), H - mb + 6);
     }
@@ -638,7 +700,8 @@
 
   // ------------------------------------------------------------ элементы управления
   function syncK(value) {
-    const k = Math.max(1, Math.min(state.meta ? state.meta.k_max : 15, Math.round(Number(value) || 1)));
+    const maxK = state.meta ? state.meta.k_max : 100000;
+    const k = Math.max(1, Math.min(maxK, Math.round(Number(value) || 1)));
     state.params.k = k;
     $('k-range').value = String(k);
     $('k-number').value = String(k);
@@ -672,6 +735,8 @@
     $('k-range').max = String(state.meta.k_max);
     $('k-number').min = '1';
     $('k-number').max = String(state.meta.k_max);
+    $('k-number').title = `1…${state.meta.k_max} (кандидатов в границах города)`;
+    $('k-range').title = `1…${state.meta.k_max}`;
     $('s-range').min = String(state.meta.s_min);
     $('s-range').max = String(state.meta.s_max);
     $('s-number').min = String(state.meta.s_min);
@@ -694,7 +759,7 @@
   function bindEvents() {
     $('k-range').addEventListener('input', ev => {
       syncK(ev.target.value);
-      onParamChanged(0);
+      onParamChanged(120);
     });
     $('k-number').addEventListener('change', ev => {
       syncK(ev.target.value);
