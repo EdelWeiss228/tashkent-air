@@ -1,0 +1,62 @@
+{
+ "start": "2026-12-09",
+ "end": "2026-12-15",
+ "results": [
+  {
+   "min_days": 1,
+   "n_raw": 70,
+   "n_clean": 68,
+   "best_s_km": 6.0,
+   "best_lambda": 0.001,
+   "loo_rmse": 5.694365332115149
+  },
+  {
+   "min_days": 2,
+   "n_raw": 70,
+   "n_clean": 68,
+   "best_s_km": 6.0,
+   "best_lambda": 0.001,
+   "loo_rmse": 5.694365332115149
+  },
+  {
+   "min_days": 3,
+   "n_raw": 69,
+   "n_clean": 67,
+   "best_s_km": 5.75,
+   "best_lambda": 0.001,
+   "loo_rmse": 4.917716751353751
+  },
+  {
+   "min_days": 4,
+   "n_raw": 69,
+   "n_clean": 67,
+   "best_s_km": 5.75,
+   "best_lambda": 0.001,
+   "loo_rmse": 4.917716751353751
+  },
+  {
+   "min_days": 5,
+   "n_raw": 69,
+   "n_clean": 67,
+   "best_s_km": 5.75,
+   "best_lambda": 0.001,
+   "loo_rmse": 4.917716751353751
+  },
+  {
+   "min_days": 6,
+   "n_raw": 68,
+   "n_clean": 66,
+   "best_s_km": 5.75,
+   "best_lambda": 0.001,
+   "loo_rmse": 4.989543348530199
+  },
+  {
+   "min_days": 7,
+   "n_raw": 67,
+   "n_clean": 65,
+   "best_s_km": 5.75,
+   "best_lambda": 0.001,
+   "loo_rmse": 4.969920460039596
+  }
+ ]
+}

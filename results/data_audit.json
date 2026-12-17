@@ -1,0 +1,401 @@
+{
+ "stations": {
+  "n": 71,
+  "low_cost": 67,
+  "reference_uzhydromet": 4,
+  "is_daily_average_true": 0,
+  "is_active_true": 71,
+  "no_coords": [],
+  "broken_contributors": [],
+  "reference_slugs": [
+   "almazar",
+   "tashselmash",
+   "uchtepa",
+   "xalqlar-dostligi"
+  ],
+  "duplicate_coordinate_groups": [
+   {
+    "lat": 41.3035,
+    "lon": 69.272,
+    "slugs": [
+     "110-school",
+     "110-school_2"
+    ]
+   }
+  ]
+ },
+ "tables": {
+  "hourly": {
+   "rows_total": 3340,
+   "rows_pm25": 3246,
+   "stations_with_pm25": 71,
+   "ts_min": "2026-12-14T12:00:00.000Z",
+   "ts_max": "2026-12-16T11:00:00.000Z",
+   "pm25": {
+    "n": 3246,
+    "min": 3.0,
+    "mean": 50.59993838570549,
+    "median": 45.0,
+    "max": 212.0,
+    "zeros": 0,
+    "negatives": 0
+   },
+   "per_station_counts": {
+    "min": 6,
+    "median": 47.0,
+    "max": 48
+   },
+   "other_pollutants_nonempty": {
+    "pm10": 187,
+    "o3": 89,
+    "no2": 83,
+    "so2": 145
+   }
+  },
+  "daily": {
+   "rows_total": 2201,
+   "rows_pm25": 2044,
+   "stations_with_pm25": 71,
+   "ts_min": "2026-11-16T00:00:00.000Z",
+   "ts_max": "2026-12-16T00:00:00.000Z",
+   "pm25": {
+    "n": 2044,
+    "min": 5.5,
+    "mean": 45.7401663405088,
+    "median": 38.4,
+    "max": 212.0,
+    "zeros": 0,
+    "negatives": 0
+   },
+   "per_station_counts": {
+    "min": 1,
+    "median": 31.0,
+    "max": 31
+   },
+   "other_pollutants_nonempty": {
+    "pm10": 119,
+    "o3": 97,
+    "no2": 53,
+    "so2": 108
+   }
+  },
+  "monthly": {
+   "rows_total": 852,
+   "rows_pm25": 686,
+   "stations_with_pm25": 71,
+   "ts_min": "2026-01-01T00:00:00.000Z",
+   "ts_max": "2026-12-01T00:00:00.000Z",
+   "pm25": {
+    "n": 686,
+    "min": 7.9,
+    "mean": 28.417055393586008,
+    "median": 22.7,
+    "max": 111.6,
+    "zeros": 0,
+    "negatives": 0
+   },
+   "per_station_counts": {
+    "min": 1,
+    "median": 11.0,
+    "max": 11
+   },
+   "other_pollutants_nonempty": {
+    "pm10": 44,
+    "o3": 37,
+    "no2": 11,
+    "so2": 38
+   }
+  }
+ },
+ "monthly": {
+  "months": {
+   "2026-02": {
+    "n_stations": 59,
+    "median": 28.0,
+    "mean": 29.623728813559325,
+    "min": 18.4,
+    "max": 47.1
+   },
+   "2026-03": {
+    "n_stations": 60,
+    "median": 40.55,
+    "mean": 41.605000000000004,
+    "min": 21.6,
+    "max": 71.8
+   },
+   "2026-04": {
+    "n_stations": 64,
+    "median": 21.05,
+    "mean": 20.7921875,
+    "min": 11.4,
+    "max": 31.3
+   },
+   "2026-05": {
+    "n_stations": 61,
+    "median": 15.1,
+    "mean": 14.868852459016392,
+    "min": 7.9,
+    "max": 20.5
+   },
+   "2026-06": {
+    "n_stations": 60,
+    "median": 15.75,
+    "mean": 15.580000000000002,
+    "min": 8.9,
+    "max": 25.2
+   },
+   "2026-07": {
+    "n_stations": 61,
+    "median": 16.5,
+    "mean": 16.285245901639346,
+    "min": 9.5,
+    "max": 27.1
+   },
+   "2026-08": {
+    "n_stations": 61,
+    "median": 16.5,
+    "mean": 16.332786885245902,
+    "min": 8.8,
+    "max": 24.7
+   },
+   "2026-09": {
+    "n_stations": 60,
+    "median": 20.35,
+    "mean": 20.56166666666667,
+    "min": 11.5,
+    "max": 32.8
+   },
+   "2026-10": {
+    "n_stations": 63,
+    "median": 45.6,
+    "mean": 46.025396825396825,
+    "min": 30.4,
+    "max": 82.7
+   },
+   "2026-11": {
+    "n_stations": 66,
+    "median": 45.9,
+    "mean": 46.41212121212121,
+    "min": 29.8,
+    "max": 111.6
+   },
+   "2026-12": {
+    "n_stations": 71,
+    "median": 41.1,
+    "mean": 40.722535211267605,
+    "min": 21.9,
+    "max": 55.0
+   }
+  },
+  "january_2026_nonempty": 0,
+  "stations_with_all_feb_dec": 53,
+  "december_stations": 71
+ },
+ "daily": {
+  "n_dates": 31,
+  "dates_min": "2026-11-16",
+  "dates_max": "2026-12-16",
+  "stations_ge_29_days": 63,
+  "stations_lt_29_days": [
+   {
+    "slug": "bektimir-residence",
+    "n_days": 1,
+    "name": "Bektimir residence"
+   },
+   {
+    "slug": "parkent-development",
+    "n_days": 3,
+    "name": "Parkent Development"
+   },
+   {
+    "slug": "airvisual-tiklanish-6-2",
+    "n_days": 6,
+    "name": "AirVisual Tiklanish 6/2"
+   },
+   {
+    "slug": "beruni-medgorodok",
+    "n_days": 7,
+    "name": "Beruni / medgorodok"
+   },
+   {
+    "slug": "stavr",
+    "n_days": 14,
+    "name": "Stavr"
+   },
+   {
+    "slug": "first-village",
+    "n_days": 17,
+    "name": "First village"
+   },
+   {
+    "slug": "the-choyxona",
+    "n_days": 21,
+    "name": "THE CHOYXONA"
+   },
+   {
+    "slug": "uchtepa",
+    "n_days": 26,
+    "name": "Uchtepa"
+   }
+  ],
+  "primary_window": {
+   "start": "2026-12-09",
+   "end": "2026-12-15",
+   "stations_ge_4_days": 69,
+   "stations_7_days": 67,
+   "stations_lt_4_days": [
+    [
+     "bektimir-residence",
+     0
+    ],
+    [
+     "parkent-development",
+     2
+    ]
+   ],
+   "by_date": {
+    "2026-12-09": 67,
+    "2026-12-10": 68,
+    "2026-12-11": 69,
+    "2026-12-12": 69,
+    "2026-12-13": 69,
+    "2026-12-14": 70,
+    "2026-12-15": 70
+   }
+  }
+ },
+ "consistency_daily_monthly_dec": {
+  "n": 71,
+  "median_abs_diff": 0.5,
+  "max_abs_diff": 1.8333333333333357,
+  "mean_diff": 0.3805831961465758
+ },
+ "consistency_hourly_daily": {
+  "by_day": {
+   "2026-12-15": {
+    "n": 70,
+    "mean_diff": -0.005646426554811665,
+    "max_abs_diff": 0.04999999999999716
+   }
+  },
+  "overall_n": 70,
+  "overall_max_abs_diff": 0.04999999999999716
+ },
+ "consistency_interstation_daily": {
+  "n_stations": 63,
+  "pairs": 1953,
+  "corr_median": 0.9593230435592787,
+  "corr_min": 0.43759517373441426,
+  "corr_p5": 0.7318811041628286,
+  "corr_max": 0.9981475153784276
+ },
+ "spatial": {
+  "all": {
+   "label": "all_71",
+   "n": 71,
+   "lat_range": [
+    41.2195,
+    41.3877
+   ],
+   "lon_range": [
+    69.174995,
+    69.6107
+   ],
+   "quadrants_rel_city_center": {
+    "NE": 56,
+    "NW": 9,
+    "SE": 4,
+    "SW": 2
+   },
+   "center_used": [
+    41.26465,
+    69.21627
+   ],
+   "west_of_69.20": 8,
+   "south_of_41.25": 3,
+   "north_of_41.32": 30,
+   "east_of_69.35": 12,
+   "nn_median_km": 0.9165603731488926,
+   "nn_p90_km": 2.3271639397665798,
+   "nn_max_km": 16.449110073115033,
+   "nn_max_station": "country-house",
+   "hull_area_km2": 414.2891935173434,
+   "projection_origin": [
+    41.31615318004259,
+    69.28801435953578
+   ]
+  },
+  "cleaned": {
+   "label": "network_cleaned_69",
+   "n": 69,
+   "lat_range": [
+    41.2195,
+    41.3877
+   ],
+   "lon_range": [
+    69.174995,
+    69.4144
+   ],
+   "quadrants_rel_city_center": {
+    "NE": 54,
+    "NW": 9,
+    "SE": 4,
+    "SW": 2
+   },
+   "center_used": [
+    41.26465,
+    69.21627
+   ],
+   "west_of_69.20": 8,
+   "south_of_41.25": 3,
+   "north_of_41.32": 30,
+   "east_of_69.35": 11,
+   "nn_median_km": 0.91655834147816,
+   "nn_p90_km": 2.261410300625495,
+   "nn_max_km": 4.937557412539935,
+   "nn_max_station": "optikom-internet-provider-office",
+   "hull_area_km2": 279.60482358811174,
+   "projection_origin": [
+    41.31644602584093,
+    69.28356984821795
+   ],
+   "country_house_nearest_km": 16.449036497884194,
+   "country_house_nearest_slug": "iftikhor-yashnabad-district"
+  },
+  "snapshot": {
+   "label": "snapshot_67",
+   "n": 67,
+   "lat_range": [
+    41.2195,
+    41.3877
+   ],
+   "lon_range": [
+    69.17499,
+    69.4144
+   ],
+   "quadrants_rel_city_center": {
+    "NE": 53,
+    "NW": 9,
+    "SE": 3,
+    "SW": 2
+   },
+   "center_used": [
+    41.26465,
+    69.21627
+   ],
+   "west_of_69.20": 8,
+   "south_of_41.25": 2,
+   "north_of_41.32": 30,
+   "east_of_69.35": 10,
+   "nn_median_km": 0.8683314357914532,
+   "nn_p90_km": 2.2778128203566097,
+   "nn_max_km": 4.9375571751,
+   "nn_max_station": "optikom-internet-provider-office",
+   "hull_area_km2": 268.5738827882566,
+   "projection_origin": [
+    41.317745820895524,
+    69.28179880597017
+   ]
+  }
+ }
+}

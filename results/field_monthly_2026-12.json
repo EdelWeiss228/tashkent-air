@@ -1,0 +1,413 @@
+{
+ "tag": "monthly_2026-12",
+ "source": "monthly",
+ "period": "2026-12",
+ "n_stations": 69,
+ "slugs": [
+  "110-school+110-school_2",
+  "afgan-street",
+  "afrosiab-street",
+  "air-sadaf",
+  "airvisual-tiklanish-6-2",
+  "aldo-coppola",
+  "alfa-business-center",
+  "almazar",
+  "aroma-classic",
+  "atlant",
+  "beeline-uzbekistan-it-park",
+  "bektimir-residence",
+  "beruni-medgorodok",
+  "beshogach",
+  "bizgatozahavokerak",
+  "botkin-street-ashgabat-park",
+  "british-school-of-tashkent",
+  "buyursin-technics",
+  "central-park",
+  "chirchik-buyi-4",
+  "cis-tashkent",
+  "clinics-uz",
+  "datchik",
+  "dicloud-uz",
+  "dombirabod-by-exson",
+  "east-telecom-dx-campus",
+  "ecological-party-of-uzbekistan",
+  "first-village",
+  "gazeta-head-office",
+  "geofizika",
+  "geologlar",
+  "home",
+  "iftikhor-yashnabad-district",
+  "invento-the-uzbek-international-school",
+  "iqair-muzrabad",
+  "kamarniso-street",
+  "kapitalbank-operu",
+  "karasy",
+  "liam",
+  "mehnatobod-2-tor-uzbekiston-mah",
+  "mmm",
+  "mob-057",
+  "mobiuz",
+  "moyqurgon-st",
+  "new-tone-school",
+  "nozimahonim-5-pr-19",
+  "optikom-internet-provider-office",
+  "oscar-boutique-hotel",
+  "parkent-development",
+  "rakat",
+  "risovii",
+  "sabzavot",
+  "safia",
+  "sarf-gaz-hisoblagichlari-sarf-ultrasonic-gas-meters",
+  "stavr",
+  "swiss-embassy-in-tashkent",
+  "tashkent-international-school",
+  "tashselmash",
+  "the-choyxona",
+  "tiklanish-st",
+  "trilliant-business-center",
+  "tuzel",
+  "uchtepa",
+  "undp-uzbekistan",
+  "uzbek-japan-innovation-center-of-youth",
+  "uzinfocom-greenzone",
+  "uznews-main-office",
+  "xalqlar-dostligi",
+  "z7"
+ ],
+ "merged_duplicates": [
+  {
+   "lat": 41.3035,
+   "lon": 69.272,
+   "slugs": [
+    "110-school",
+    "110-school_2"
+   ],
+   "values": [
+    48.9,
+    38.1
+   ]
+  }
+ ],
+ "excluded_outliers": [
+  "country-house"
+ ],
+ "origin_latlon": [
+  41.31644594202899,
+  69.28356985507247
+ ],
+ "pm25_summary": {
+  "min": 21.9,
+  "mean": 40.891304347826086,
+  "max": 55.0
+ },
+ "s_grid": [
+  1.0,
+  1.5,
+  2.0,
+  2.5,
+  3.0,
+  3.5,
+  4.0,
+  4.5,
+  5.0,
+  5.5,
+  5.75,
+  6.0,
+  6.25,
+  6.5,
+  7.0,
+  8.0,
+  9.0,
+  10.0,
+  12.0,
+  15.0,
+  20.0,
+  25.0,
+  30.0,
+  40.0,
+  50.0,
+  75.0,
+  100.0
+ ],
+ "lams": [
+  0.0,
+  1e-08,
+  1.7782794100389228e-08,
+  3.162277660168379e-08,
+  5.6234132519034905e-08,
+  1e-07,
+  1.7782794100389227e-07,
+  3.162277660168379e-07,
+  5.62341325190349e-07,
+  1e-06,
+  1.778279410038923e-06,
+  3.162277660168379e-06,
+  5.623413251903491e-06,
+  1e-05,
+  1.778279410038923e-05,
+  3.1622776601683795e-05,
+  5.623413251903491e-05,
+  0.0001,
+  0.00017782794100389227,
+  0.00031622776601683794,
+  0.0005623413251903491,
+  0.001,
+  0.0017782794100389228,
+  0.0031622776601683794,
+  0.005623413251903491,
+  0.01,
+  0.01778279410038923,
+  0.03162277660168379,
+  0.05623413251903491,
+  0.1,
+  0.1778279410038923,
+  0.31622776601683794,
+  0.5623413251903491,
+  1.0,
+  1.7782794100389228,
+  3.1622776601683795,
+  5.623413251903491,
+  10.0,
+  17.78279410038923,
+  31.622776601683793,
+  56.23413251903491,
+  100.0
+ ],
+ "svd_table": [
+  {
+   "s_km": 1.0,
+   "cond_phi": 311238.22590553487,
+   "cond_normal_eq": 96869233264.82475,
+   "sigma_min": 2.267652317178639e-05,
+   "rank_1e-12": 69
+  },
+  {
+   "s_km": 1.5,
+   "cond_phi": 21717281.18663554,
+   "cond_normal_eq": 471640302139393.94,
+   "sigma_min": 4.5984236533420487e-07,
+   "rank_1e-12": 69
+  },
+  {
+   "s_km": 2.0,
+   "cond_phi": 1287083626.9183762,
+   "cond_normal_eq": 1.656584262681362e+18,
+   "sigma_min": 9.969311978091546e-09,
+   "rank_1e-12": 69
+  },
+  {
+   "s_km": 2.5,
+   "cond_phi": 59384676724.97518,
+   "cond_normal_eq": 3.526539829729809e+21,
+   "sigma_min": 2.659365787319446e-10,
+   "rank_1e-12": 69
+  },
+  {
+   "s_km": 3.0,
+   "cond_phi": 1956783401102.3467,
+   "cond_normal_eq": 3.8290012788296673e+24,
+   "sigma_min": 9.615848935064804e-12,
+   "rank_1e-12": 68
+  },
+  {
+   "s_km": 3.5,
+   "cond_phi": 44251296208965.4,
+   "cond_normal_eq": 1.9581772161735954e+27,
+   "sigma_min": 4.933770016001734e-13,
+   "rank_1e-12": 67
+  },
+  {
+   "s_km": 4.0,
+   "cond_phi": 712444602082752.4,
+   "cond_normal_eq": 5.0757731103685135e+29,
+   "sigma_min": 3.4817047942262145e-14,
+   "rank_1e-12": 66
+  },
+  {
+   "s_km": 4.5,
+   "cond_phi": 8647188078790838.0,
+   "cond_normal_eq": 7.477386166998238e+31,
+   "sigma_min": 3.2042643952958143e-15,
+   "rank_1e-12": 64
+  },
+  {
+   "s_km": 5.0,
+   "cond_phi": 8.494902734538539e+16,
+   "cond_normal_eq": 7.216337246927035e+33,
+   "sigma_min": 3.591906811968026e-16,
+   "rank_1e-12": 61
+  },
+  {
+   "s_km": 5.5,
+   "cond_phi": 4.638327911445355e+17,
+   "cond_normal_eq": 2.1514085814093027e+35,
+   "sigma_min": 7.156316374268809e-17,
+   "rank_1e-12": 60
+  },
+  {
+   "s_km": 5.75,
+   "cond_phi": 6.71946281912765e+17,
+   "cond_normal_eq": 4.5151180577638914e+35,
+   "sigma_min": 5.131341456870996e-17,
+   "rank_1e-12": 59
+  },
+  {
+   "s_km": 6.0,
+   "cond_phi": 1.9988979137974646e+18,
+   "cond_normal_eq": 3.995592869783856e+36,
+   "sigma_min": 1.787375362595258e-17,
+   "rank_1e-12": 58
+  },
+  {
+   "s_km": 6.25,
+   "cond_phi": 2.3628119014172774e+18,
+   "cond_normal_eq": 5.58288008147913e+36,
+   "sigma_min": 1.5632124235016932e-17,
+   "rank_1e-12": 57
+  },
+  {
+   "s_km": 6.5,
+   "cond_phi": 1.9989121855737948e+18,
+   "cond_normal_eq": 3.995649925635405e+36,
+   "sigma_min": 1.906177030527676e-17,
+   "rank_1e-12": 56
+  },
+  {
+   "s_km": 7.0,
+   "cond_phi": 4.9930644302591834e+17,
+   "cond_normal_eq": 2.4930692404719464e+35,
+   "sigma_min": 8.073706420305462e-17,
+   "rank_1e-12": 54
+  },
+  {
+   "s_km": 8.0,
+   "cond_phi": 2.6676633013506575e+18,
+   "cond_normal_eq": 7.116427489373089e+36,
+   "sigma_min": 1.6584687931505282e-17,
+   "rank_1e-12": 50
+  },
+  {
+   "s_km": 9.0,
+   "cond_phi": 1.139976844709874e+19,
+   "cond_normal_eq": 1.2995472064746804e+38,
+   "sigma_min": 4.172463505699927e-18,
+   "rank_1e-12": 47
+  },
+  {
+   "s_km": 10.0,
+   "cond_phi": 1.69151193108331e+19,
+   "cond_normal_eq": 2.8612126129971887e+38,
+   "sigma_min": 2.977100754501848e-18,
+   "rank_1e-12": 44
+  },
+  {
+   "s_km": 12.0,
+   "cond_phi": 6.662618341139991e+18,
+   "cond_normal_eq": 4.4390483159695e+37,
+   "sigma_min": 8.206249626580809e-18,
+   "rank_1e-12": 39
+  },
+  {
+   "s_km": 15.0,
+   "cond_phi": 7.149457235014044e+18,
+   "cond_normal_eq": 5.111473875529466e+37,
+   "sigma_min": 8.24589546743643e-18,
+   "rank_1e-12": 34
+  },
+  {
+   "s_km": 20.0,
+   "cond_phi": 5.914816115679669e+18,
+   "cond_normal_eq": 3.498504968230393e+37,
+   "sigma_min": 1.0633070983631237e-17,
+   "rank_1e-12": 29
+  },
+  {
+   "s_km": 25.0,
+   "cond_phi": 4.71828598426728e+18,
+   "cond_normal_eq": 2.226222262933306e+37,
+   "sigma_min": 1.3763330720219629e-17,
+   "rank_1e-12": 26
+  },
+  {
+   "s_km": 30.0,
+   "cond_phi": 7.797017018645628e+18,
+   "cond_normal_eq": 6.079347438904956e+37,
+   "sigma_min": 8.480065482942058e-18,
+   "rank_1e-12": 22
+  },
+  {
+   "s_km": 40.0,
+   "cond_phi": 3.0283671329700008e+19,
+   "cond_normal_eq": 9.171007492052942e+38,
+   "sigma_min": 2.2237727055909454e-18,
+   "rank_1e-12": 20
+  },
+  {
+   "s_km": 50.0,
+   "cond_phi": 1.6704248723360705e+19,
+   "cond_normal_eq": 2.790319254118977e+38,
+   "sigma_min": 4.066587248568423e-18,
+   "rank_1e-12": 17
+  },
+  {
+   "s_km": 75.0,
+   "cond_phi": 3.5601374323301188e+19,
+   "cond_normal_eq": 1.267457853707809e+39,
+   "sigma_min": 1.924623836700854e-18,
+   "rank_1e-12": 15
+  },
+  {
+   "s_km": 100.0,
+   "cond_phi": 7.065431505054581e+19,
+   "cond_normal_eq": 4.992032235261784e+39,
+   "sigma_min": 9.727446570300225e-19,
+   "rank_1e-12": 14
+  }
+ ],
+ "best": {
+  "s_km": 5.75,
+  "lambda": 0.001,
+  "loo_rmse": 6.454263331183951
+ },
+ "methods": [
+  {
+   "method": "Tikhonov (s=5.75, λ=0.001)",
+   "loo_rmse": 6.454263331183951,
+   "rmse": 6.454263331183951,
+   "mae": 4.759345280336642,
+   "bias": -0.012474095832793661
+  },
+  {
+   "method": "RBF λ=0 при s=5.75 (без регуляризации)",
+   "loo_rmse": 549.6535730767896
+  },
+  {
+   "method": "RBF λ=0 (лучшее s на всей сетке, псевдообратная)",
+   "loo_rmse": 8.349469542708858
+  },
+  {
+   "method": "IDW p=1",
+   "loo_rmse": 6.823702172133208
+  },
+  {
+   "method": "IDW p=2",
+   "loo_rmse": 7.318993418677675
+  },
+  {
+   "method": "IDW p=3",
+   "loo_rmse": 7.493640878059375
+  },
+  {
+   "method": "Среднее по другим станциям (baseline)",
+   "loo_rmse": 6.7418674576565945
+  }
+ ],
+ "qr_vs_normal_rel_w": {
+  "best_lam": 3.062420569179588e-11,
+  "zero_lam": 0.9991730073806646
+ },
+ "total_variance_base": 421.0643085228982,
+ "grid_summary": {
+  "n_cells": 19600
+ }
+}

@@ -1,0 +1,788 @@
+{
+ "slug": "iqair-muzrabad",
+ "url": "https://www.iqair.com/air-quality/uzbekistan/toshkent-shahri/tashkent/iqair-muzrabad",
+ "source": "iqair.com station page (.data via r.jina.ai)",
+ "fetched_at": "2026-12-16T11:20:00Z",
+ "details": {
+  "id": "69293ebb7b62747e078b5cbf",
+  "name": "IQAir Muzrabad",
+  "city": "Tashkent",
+  "state": "Toshkent Shahri",
+  "country": "Uzbekistan",
+  "countryID": "5b9f12d97c0ce216c822bab3",
+  "timezone": "Asia/Tashkent",
+  "coordinates": {
+   "latitude": 41.3455,
+   "longitude": 69.3294
+  },
+  "isActive": true,
+  "hasLowCostSensor": true,
+  "isDailyAverage": false,
+  "activeStationsCount": 1,
+  "contributors": [
+   {
+    "type": "Contributor",
+    "subtype": "Individual",
+    "name": "Ð•ÐºÐ°Ñ‚ÐµÑ€Ð¸Ð½Ð° Ð›ÐµÑ‰ÐµÐ½ÐºÐ¾",
+    "followersCount": 23176,
+    "priority": 90,
+    "stationsCount": 1,
+    "pictureURL": "https://ui-avatars.com/api/?rounded=true&name=%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0%20%D0%9B%D0%B5%D1%89%D0%B5%D0%BD%D0%BA%D0%BE&format=png",
+    "url": "profile/j99oiutj2"
+   }
+  ],
+  "current": {
+   "ts": "2026-12-16T11:00:00.000Z",
+   "aqi": 142,
+   "mainPollutant": "pm25",
+   "concentration": 52,
+   "estimated": false,
+   "WHOExposure": {
+    "WHOExposure": 10.4,
+    "WHOExposureColor": "red"
+   },
+   "condition": "Clear sky",
+   "icon": "01d",
+   "humidity": 42,
+   "pressure": 1030,
+   "wind": {
+    "speed": 9,
+    "direction": 193
+   },
+   "temperature": 1,
+   "pollutants": [
+    {
+     "unit": "Âµg/mÂ³",
+     "description": "Fine particles (â‰¤ 2.5 Âµm)",
+     "aqi": 142,
+     "concentration": 52,
+     "pollutantName": "pm25"
+    }
+   ],
+   "aqiDescription": "Air quality index"
+  }
+ },
+ "measurements": {
+  "hourly": [
+   {
+    "ts": "2026-12-14T12:00:00.000Z",
+    "aqi": 50,
+    "pm25": {
+     "aqi": 50,
+     "concentration": 9
+    }
+   },
+   {
+    "ts": "2026-12-14T13:00:00.000Z",
+    "aqi": 64,
+    "pm25": {
+     "aqi": 64,
+     "concentration": 16
+    }
+   },
+   {
+    "ts": "2026-12-14T14:00:00.000Z",
+    "aqi": 99,
+    "pm25": {
+     "aqi": 99,
+     "concentration": 35
+    }
+   },
+   {
+    "ts": "2026-12-14T15:00:00.000Z",
+    "aqi": 147,
+    "pm25": {
+     "aqi": 147,
+     "concentration": 54
+    }
+   },
+   {
+    "ts": "2026-12-14T16:00:00.000Z",
+    "aqi": 115,
+    "pm25": {
+     "aqi": 115,
+     "concentration": 41
+    }
+   },
+   {
+    "ts": "2026-12-14T17:00:00.000Z",
+    "aqi": 94,
+    "pm25": {
+     "aqi": 94,
+     "concentration": 32
+    }
+   },
+   {
+    "ts": "2026-12-14T18:00:00.000Z",
+    "aqi": 71,
+    "pm25": {
+     "aqi": 71,
+     "concentration": 20
+    }
+   },
+   {
+    "ts": "2026-12-14T19:00:00.000Z",
+    "aqi": 66,
+    "pm25": {
+     "aqi": 66,
+     "concentration": 17
+    }
+   },
+   {
+    "ts": "2026-12-14T20:00:00.000Z",
+    "aqi": 69,
+    "pm25": {
+     "aqi": 69,
+     "concentration": 19
+    }
+   },
+   {
+    "ts": "2026-12-14T21:00:00.000Z",
+    "aqi": 62,
+    "pm25": {
+     "aqi": 62,
+     "concentration": 15
+    }
+   },
+   {
+    "ts": "2026-12-14T22:00:00.000Z",
+    "aqi": 53,
+    "pm25": {
+     "aqi": 53,
+     "concentration": 10
+    }
+   },
+   {
+    "ts": "2026-12-14T23:00:00.000Z",
+    "aqi": 39,
+    "pm25": {
+     "aqi": 39,
+     "concentration": 7
+    }
+   },
+   {
+    "ts": "2026-12-15T00:00:00.000Z",
+    "aqi": 62,
+    "pm25": {
+     "aqi": 62,
+     "concentration": 15
+    }
+   },
+   {
+    "ts": "2026-12-15T01:00:00.000Z",
+    "aqi": 58,
+    "pm25": {
+     "aqi": 58,
+     "concentration": 13
+    }
+   },
+   {
+    "ts": "2026-12-15T02:00:00.000Z",
+    "aqi": 75,
+    "pm25": {
+     "aqi": 75,
+     "concentration": 22
+    }
+   },
+   {
+    "ts": "2026-12-15T03:00:00.000Z",
+    "aqi": 102,
+    "pm25": {
+     "aqi": 102,
+     "concentration": 36
+    }
+   },
+   {
+    "ts": "2026-12-15T04:00:00.000Z",
+    "aqi": 66,
+    "pm25": {
+     "aqi": 66,
+     "concentration": 17
+    }
+   },
+   {
+    "ts": "2026-12-15T05:00:00.000Z",
+    "aqi": 64,
+    "pm25": {
+     "aqi": 64,
+     "concentration": 16
+    }
+   },
+   {
+    "ts": "2026-12-15T06:00:00.000Z",
+    "aqi": 69,
+    "pm25": {
+     "aqi": 69,
+     "concentration": 19
+    }
+   },
+   {
+    "ts": "2026-12-15T07:00:00.000Z",
+    "aqi": 71,
+    "pm25": {
+     "aqi": 71,
+     "concentration": 20
+    }
+   },
+   {
+    "ts": "2026-12-15T08:00:00.000Z",
+    "aqi": 73,
+    "pm25": {
+     "aqi": 73,
+     "concentration": 21
+    }
+   },
+   {
+    "ts": "2026-12-15T09:00:00.000Z",
+    "aqi": 82,
+    "pm25": {
+     "aqi": 82,
+     "concentration": 26
+    }
+   },
+   {
+    "ts": "2026-12-15T10:00:00.000Z",
+    "aqi": 102,
+    "pm25": {
+     "aqi": 102,
+     "concentration": 36
+    }
+   },
+   {
+    "ts": "2026-12-15T11:00:00.000Z",
+    "aqi": 97,
+    "pm25": {
+     "aqi": 97,
+     "concentration": 34
+    }
+   },
+   {
+    "ts": "2026-12-15T12:00:00.000Z",
+    "aqi": 82,
+    "pm25": {
+     "aqi": 82,
+     "concentration": 26
+    }
+   },
+   {
+    "ts": "2026-12-15T13:00:00.000Z",
+    "aqi": 99,
+    "pm25": {
+     "aqi": 99,
+     "concentration": 35
+    }
+   },
+   {
+    "ts": "2026-12-15T14:00:00.000Z",
+    "aqi": 119,
+    "pm25": {
+     "aqi": 119,
+     "concentration": 43
+    }
+   },
+   {
+    "ts": "2026-12-15T15:00:00.000Z",
+    "aqi": 155,
+    "pm25": {
+     "aqi": 155,
+     "concentration": 61
+    }
+   },
+   {
+    "ts": "2026-12-15T16:00:00.000Z",
+    "aqi": 176,
+    "pm25": {
+     "aqi": 176,
+     "concentration": 91
+    }
+   },
+   {
+    "ts": "2026-12-15T17:00:00.000Z",
+    "aqi": 190,
+    "pm25": {
+     "aqi": 190,
+     "concentration": 111
+    }
+   },
+   {
+    "ts": "2026-12-15T18:00:00.000Z",
+    "aqi": 189,
+    "pm25": {
+     "aqi": 189,
+     "concentration": 110
+    }
+   },
+   {
+    "ts": "2026-12-15T19:00:00.000Z",
+    "aqi": 179,
+    "pm25": {
+     "aqi": 179,
+     "concentration": 96
+    }
+   },
+   {
+    "ts": "2026-12-15T20:00:00.000Z",
+    "aqi": 172,
+    "pm25": {
+     "aqi": 172,
+     "concentration": 86
+    }
+   },
+   {
+    "ts": "2026-12-15T21:00:00.000Z",
+    "aqi": 170,
+    "pm25": {
+     "aqi": 170,
+     "concentration": 83
+    }
+   },
+   {
+    "ts": "2026-12-15T22:00:00.000Z",
+    "aqi": 156,
+    "pm25": {
+     "aqi": 156,
+     "concentration": 62
+    }
+   },
+   {
+    "ts": "2026-12-15T23:00:00.000Z",
+    "aqi": 157,
+    "pm25": {
+     "aqi": 157,
+     "concentration": 64
+    }
+   },
+   {
+    "ts": "2026-12-16T00:00:00.000Z",
+    "aqi": 155,
+    "pm25": {
+     "aqi": 155,
+     "concentration": 61
+    }
+   },
+   {
+    "ts": "2026-12-16T01:00:00.000Z",
+    "aqi": 137,
+    "pm25": {
+     "aqi": 137,
+     "concentration": 50
+    }
+   },
+   {
+    "ts": "2026-12-16T02:00:00.000Z",
+    "aqi": 119,
+    "pm25": {
+     "aqi": 119,
+     "concentration": 43
+    }
+   },
+   {
+    "ts": "2026-12-16T03:00:00.000Z",
+    "aqi": 110,
+    "pm25": {
+     "aqi": 110,
+     "concentration": 39
+    }
+   },
+   {
+    "ts": "2026-12-16T04:00:00.000Z",
+    "aqi": 119,
+    "pm25": {
+     "aqi": 119,
+     "concentration": 43
+    }
+   },
+   {
+    "ts": "2026-12-16T05:00:00.000Z",
+    "aqi": 127,
+    "pm25": {
+     "aqi": 127,
+     "concentration": 46
+    }
+   },
+   {
+    "ts": "2026-12-16T06:00:00.000Z",
+    "aqi": 105,
+    "pm25": {
+     "aqi": 105,
+     "concentration": 37
+    }
+   },
+   {
+    "ts": "2026-12-16T07:00:00.000Z",
+    "aqi": 117,
+    "pm25": {
+     "aqi": 117,
+     "concentration": 42
+    }
+   },
+   {
+    "ts": "2026-12-16T08:00:00.000Z",
+    "aqi": 132,
+    "pm25": {
+     "aqi": 132,
+     "concentration": 48
+    }
+   },
+   {
+    "ts": "2026-12-16T09:00:00.000Z",
+    "aqi": 137,
+    "pm25": {
+     "aqi": 137,
+     "concentration": 50
+    }
+   },
+   {
+    "ts": "2026-12-16T10:00:00.000Z",
+    "aqi": 142,
+    "pm25": {
+     "aqi": 142,
+     "concentration": 52
+    }
+   }
+  ],
+  "daily": [
+   {
+    "ts": "2026-11-16T00:00:00.000Z",
+    "aqi": 71,
+    "pm25": {
+     "aqi": 71,
+     "concentration": 20.1
+    }
+   },
+   {
+    "ts": "2026-11-17T00:00:00.000Z",
+    "aqi": 146,
+    "pm25": {
+     "aqi": 146,
+     "concentration": 53.8
+    }
+   },
+   {
+    "ts": "2026-11-18T00:00:00.000Z",
+    "aqi": 132,
+    "pm25": {
+     "aqi": 132,
+     "concentration": 47.9
+    }
+   },
+   {
+    "ts": "2026-11-19T00:00:00.000Z",
+    "aqi": 66,
+    "pm25": {
+     "aqi": 66,
+     "concentration": 17
+    }
+   },
+   {
+    "ts": "2026-11-20T00:00:00.000Z",
+    "aqi": 71,
+    "pm25": {
+     "aqi": 71,
+     "concentration": 20.1
+    }
+   },
+   {
+    "ts": "2026-11-21T00:00:00.000Z",
+    "aqi": 162,
+    "pm25": {
+     "aqi": 162,
+     "concentration": 70.8
+    }
+   },
+   {
+    "ts": "2026-11-22T00:00:00.000Z",
+    "aqi": 101,
+    "pm25": {
+     "aqi": 101,
+     "concentration": 35.5
+    }
+   },
+   {
+    "ts": "2026-11-23T00:00:00.000Z",
+    "aqi": 102,
+    "pm25": {
+     "aqi": 102,
+     "concentration": 36.1
+    }
+   },
+   {
+    "ts": "2026-11-24T00:00:00.000Z",
+    "aqi": 109,
+    "pm25": {
+     "aqi": 109,
+     "concentration": 38.7
+    }
+   },
+   {
+    "ts": "2026-11-25T00:00:00.000Z",
+    "aqi": 152,
+    "pm25": {
+     "aqi": 152,
+     "concentration": 57
+    }
+   },
+   {
+    "ts": "2026-11-26T00:00:00.000Z",
+    "aqi": 70,
+    "pm25": {
+     "aqi": 70,
+     "concentration": 19.3
+    }
+   },
+   {
+    "ts": "2026-11-27T00:00:00.000Z",
+    "aqi": 78,
+    "pm25": {
+     "aqi": 78,
+     "concentration": 23.7
+    }
+   },
+   {
+    "ts": "2026-11-28T00:00:00.000Z",
+    "aqi": 104,
+    "pm25": {
+     "aqi": 104,
+     "concentration": 36.6
+    }
+   },
+   {
+    "ts": "2026-11-29T00:00:00.000Z",
+    "aqi": 159,
+    "pm25": {
+     "aqi": 159,
+     "concentration": 67.3
+    }
+   },
+   {
+    "ts": "2026-11-30T00:00:00.000Z",
+    "aqi": 178,
+    "pm25": {
+     "aqi": 178,
+     "concentration": 93.8
+    }
+   },
+   {
+    "ts": "2026-12-01T00:00:00.000Z",
+    "aqi": 198,
+    "pm25": {
+     "aqi": 198,
+     "concentration": 122.7
+    }
+   },
+   {
+    "ts": "2026-12-02T00:00:00.000Z",
+    "aqi": 127,
+    "pm25": {
+     "aqi": 127,
+     "concentration": 46
+    }
+   },
+   {
+    "ts": "2026-12-03T00:00:00.000Z",
+    "aqi": 58,
+    "pm25": {
+     "aqi": 58,
+     "concentration": 12.7
+    }
+   },
+   {
+    "ts": "2026-12-04T00:00:00.000Z",
+    "aqi": 53,
+    "pm25": {
+     "aqi": 53,
+     "concentration": 10.2
+    }
+   },
+   {
+    "ts": "2026-12-05T00:00:00.000Z",
+    "aqi": 70,
+    "pm25": {
+     "aqi": 70,
+     "concentration": 19.1
+    }
+   },
+   {
+    "ts": "2026-12-06T00:00:00.000Z",
+    "aqi": 108,
+    "pm25": {
+     "aqi": 108,
+     "concentration": 38.5
+    }
+   },
+   {
+    "ts": "2026-12-07T00:00:00.000Z",
+    "aqi": 99,
+    "pm25": {
+     "aqi": 99,
+     "concentration": 35.1
+    }
+   },
+   {
+    "ts": "2026-12-08T00:00:00.000Z",
+    "aqi": 117,
+    "pm25": {
+     "aqi": 117,
+     "concentration": 41.8
+    }
+   },
+   {
+    "ts": "2026-12-09T00:00:00.000Z",
+    "aqi": 54,
+    "pm25": {
+     "aqi": 54,
+     "concentration": 10.8
+    }
+   },
+   {
+    "ts": "2026-12-10T00:00:00.000Z",
+    "aqi": 70,
+    "pm25": {
+     "aqi": 70,
+     "concentration": 19.1
+    }
+   },
+   {
+    "ts": "2026-12-11T00:00:00.000Z",
+    "aqi": 73,
+    "pm25": {
+     "aqi": 73,
+     "concentration": 20.8
+    }
+   },
+   {
+    "ts": "2026-12-12T00:00:00.000Z",
+    "aqi": 69,
+    "pm25": {
+     "aqi": 69,
+     "concentration": 19
+    }
+   },
+   {
+    "ts": "2026-12-13T00:00:00.000Z",
+    "aqi": 82,
+    "pm25": {
+     "aqi": 82,
+     "concentration": 25.6
+    }
+   },
+   {
+    "ts": "2026-12-14T00:00:00.000Z",
+    "aqi": 79,
+    "pm25": {
+     "aqi": 79,
+     "concentration": 24
+    }
+   },
+   {
+    "ts": "2026-12-15T00:00:00.000Z",
+    "aqi": 131,
+    "pm25": {
+     "aqi": 131,
+     "concentration": 47.6
+    }
+   },
+   {
+    "ts": "2026-12-16T00:00:00.000Z",
+    "aqi": 128,
+    "pm25": {
+     "aqi": 128,
+     "concentration": 46.5
+    }
+   }
+  ],
+  "monthly": [
+   {
+    "ts": "2026-01-01T00:00:00.000Z"
+   },
+   {
+    "ts": "2026-02-01T00:00:00.000Z",
+    "aqi": 75,
+    "pm25": {
+     "aqi": 75,
+     "concentration": 21.9
+    }
+   },
+   {
+    "ts": "2026-03-01T00:00:00.000Z",
+    "aqi": 103,
+    "pm25": {
+     "aqi": 103,
+     "concentration": 36.5
+    }
+   },
+   {
+    "ts": "2026-04-01T00:00:00.000Z",
+    "aqi": 66,
+    "pm25": {
+     "aqi": 66,
+     "concentration": 17.4
+    }
+   },
+   {
+    "ts": "2026-05-01T00:00:00.000Z",
+    "aqi": 56,
+    "pm25": {
+     "aqi": 56,
+     "concentration": 11.6
+    }
+   },
+   {
+    "ts": "2026-06-01T00:00:00.000Z",
+    "aqi": 58,
+    "pm25": {
+     "aqi": 58,
+     "concentration": 13
+    }
+   },
+   {
+    "ts": "2026-07-01T00:00:00.000Z",
+    "aqi": 59,
+    "pm25": {
+     "aqi": 59,
+     "concentration": 13.2
+    }
+   },
+   {
+    "ts": "2026-08-01T00:00:00.000Z",
+    "aqi": 66,
+    "pm25": {
+     "aqi": 66,
+     "concentration": 16.9
+    }
+   },
+   {
+    "ts": "2026-09-01T00:00:00.000Z",
+    "aqi": 67,
+    "pm25": {
+     "aqi": 67,
+     "concentration": 17.7
+    }
+   },
+   {
+    "ts": "2026-10-01T00:00:00.000Z",
+    "aqi": 107,
+    "pm25": {
+     "aqi": 107,
+     "concentration": 38
+    }
+   },
+   {
+    "ts": "2026-11-01T00:00:00.000Z",
+    "aqi": 107,
+    "pm25": {
+     "aqi": 107,
+     "concentration": 37.9
+    }
+   },
+   {
+    "ts": "2026-12-01T00:00:00.000Z",
+    "aqi": 96,
+    "pm25": {
+     "aqi": 96,
+     "concentration": 33.3
+    }
+   }
+  ]
+ }
+}

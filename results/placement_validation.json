@@ -1,0 +1,1506 @@
+{
+ "tag": "daily_2026-12-09_2026-12-15",
+ "n": 67,
+ "s_km": 5.75,
+ "lambda": 0.001,
+ "nn_median_km": 0.8683314357914532,
+ "loo": {
+  "rows": [
+   {
+    "slug": "110-school+110-school_2",
+    "name": "110 school / 110 school_2",
+    "nn_km": 0.16721592710576427,
+    "group": "dense",
+    "hidden_xy": [
+     -0.8192582124112793,
+     -1.5752173997017516
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 14.950725905835984,
+    "baseline_mean_dist_km": 8.79003652899243,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.562970677773954
+   },
+   {
+    "slug": "afgan-street",
+    "name": "Afgan Street",
+    "nn_km": 1.3007245782368366,
+    "group": "sparse",
+    "hidden_xy": [
+     4.497372189890331,
+     0.25367656029815017
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 12.508389683202639,
+    "baseline_mean_dist_km": 9.330043301582592,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.553515715717424
+   },
+   {
+    "slug": "afrosiab-street",
+    "name": "Afrosiab street",
+    "nn_km": 0.16721592710576427,
+    "group": "dense",
+    "hidden_xy": [
+     -0.9864741395170435,
+     -1.5752173997017516
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 15.087878808207364,
+    "baseline_mean_dist_km": 8.81272142451342,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.56732460329666
+   },
+   {
+    "slug": "air-sadaf",
+    "name": "Air-Sadaf",
+    "nn_km": 0.32337804283098487,
+    "group": "dense",
+    "hidden_xy": [
+     6.8392312489961276,
+     2.228528200298026
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 13.213510911658206,
+    "baseline_mean_dist_km": 10.608667325938388,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.60282269009689
+   },
+   {
+    "slug": "airvisual-tiklanish-6-2",
+    "name": "AirVisual Tiklanish 6/2",
+    "nn_km": 0.6310700009384133,
+    "group": "dense",
+    "hidden_xy": [
+     -2.516499872527182,
+     6.198134800298595
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 21.492703113601042,
+    "baseline_mean_dist_km": 11.524970866377803,
+    "hit2": false,
+    "baseline_p_hit2": 0.025555555555555557,
+    "delta_variance": 33.59431009299776
+   },
+   {
+    "slug": "aldo-coppola",
+    "name": "Aldo Coppola",
+    "nn_km": 0.4149298631859088,
+    "group": "dense",
+    "hidden_xy": [
+     -0.008260965952600122,
+     -2.061742999701403
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 14.007590709033535,
+    "baseline_mean_dist_km": 8.712654362002821,
+    "hit2": false,
+    "baseline_p_hit2": 0.025555555555555557,
+    "delta_variance": 33.5866544245003
+   },
+   {
+    "slug": "alfa-business-center",
+    "name": "Alfa Business Center",
+    "nn_km": 1.7662576151690481,
+    "group": "sparse",
+    "hidden_xy": [
+     -1.0700821030687375,
+     1.5208546002981038
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 17.10298325241981,
+    "baseline_mean_dist_km": 9.242866891421043,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.59542327000436
+   },
+   {
+    "slug": "almazar",
+    "name": "Almazar",
+    "nn_km": 1.3888968161560642,
+    "group": "sparse",
+    "hidden_xy": [
+     -4.736291304845627,
+     3.6383467002984724
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 21.248274322430493,
+    "baseline_mean_dist_km": 10.957687890960443,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.554343019579875
+   },
+   {
+    "slug": "aroma-classic",
+    "name": "AROMA CLASSIC",
+    "nn_km": 1.2112129468718689,
+    "group": "sparse",
+    "hidden_xy": [
+     -8.226923783161228,
+     2.2617004002983414
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 23.244858403873963,
+    "baseline_mean_dist_km": 12.326497735443306,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.55661647131902
+   },
+   {
+    "slug": "atlant",
+    "name": "Atlant",
+    "nn_km": 1.8824618168999434,
+    "group": "sparse",
+    "hidden_xy": [
+     5.167071977945614,
+     -6.219325399701927
+    ],
+    "chosen_xy": [
+     10.635957953894028,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 117,
+    "dist_to_hidden_km": 6.744821695803401,
+    "baseline_mean_dist_km": 10.140593740707475,
+    "hit2": false,
+    "baseline_p_hit2": 0.02666666666666667,
+    "delta_variance": 40.459226044098756
+   },
+   {
+    "slug": "beeline-uzbekistan-it-park",
+    "name": "Beeline Uzbekistan IT Park",
+    "nn_km": 0.05352052024978457,
+    "group": "dense",
+    "hidden_xy": [
+     4.4781423582730975,
+     2.5945281402979194
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 14.525572006209234,
+    "baseline_mean_dist_km": 9.89757761601029,
+    "hit2": false,
+    "baseline_p_hit2": 0.025555555555555557,
+    "delta_variance": 33.56400287446446
+   },
+   {
+    "slug": "beruni-medgorodok",
+    "name": "Beruni / medgorodok",
+    "nn_km": 0.25486933081619034,
+    "group": "dense",
+    "hidden_xy": [
+     -7.683472020071059,
+     4.6390414002979075
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 24.166397178023573,
+    "baseline_mean_dist_km": 12.843933390576375,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.55455140875396
+   },
+   {
+    "slug": "beshogach",
+    "name": "Beshogach",
+    "nn_km": 0.8683314357914532,
+    "group": "sparse",
+    "hidden_xy": [
+     -2.4245311126199622,
+     -1.4425285997020607
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 16.360966039321678,
+    "baseline_mean_dist_km": 9.098003090241455,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.58612677283331
+   },
+   {
+    "slug": "bizgatozahavokerak",
+    "name": "BizgaTozaHavoKerak",
+    "nn_km": 2.2449480107648787,
+    "group": "sparse",
+    "hidden_xy": [
+     1.3378272472419106,
+     5.545748200298152
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 18.667157290027564,
+    "baseline_mean_dist_km": 10.756708782156183,
+    "hit2": false,
+    "baseline_p_hit2": 0.027777777777777776,
+    "delta_variance": 33.69192270882606
+   },
+   {
+    "slug": "botkin-street-ashgabat-park",
+    "name": "Botkin street (Ashgabat park)",
+    "nn_km": 0.10772186873206979,
+    "group": "dense",
+    "hidden_xy": [
+     2.207350068188082,
+     -1.1992657997018419
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 12.853882900117023,
+    "baseline_mean_dist_km": 8.757108218628343,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.613679681460106
+   },
+   {
+    "slug": "british-school-of-tashkent",
+    "name": "British School of Tashkent",
+    "nn_km": 0.8054293847041961,
+    "group": "dense",
+    "hidden_xy": [
+     3.068512092778729,
+     0.9458698002986583
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 13.898877963949165,
+    "baseline_mean_dist_km": 9.144889079898144,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.57536223960175
+   },
+   {
+    "slug": "buyursin-technics",
+    "name": "Buyursin Technics",
+    "nn_km": 1.7426658605348386,
+    "group": "sparse",
+    "hidden_xy": [
+     -5.325727447890001,
+     -4.240050799701433
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 17.760064322890756,
+    "baseline_mean_dist_km": 10.365240206243284,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.5858678480016
+   },
+   {
+    "slug": "central-park",
+    "name": "Central park",
+    "nn_km": 1.1839647564103843,
+    "group": "sparse",
+    "hidden_xy": [
+     1.321105654532047,
+     -0.4141903997017075
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 14.036640544328545,
+    "baseline_mean_dist_km": 8.756073071334766,
+    "hit2": false,
+    "baseline_p_hit2": 0.025555555555555557,
+    "delta_variance": 33.56109833388353
+   },
+   {
+    "slug": "chirchik-buyi-4",
+    "name": "Chirchik Buyi 4",
+    "nn_km": 1.8824618168999434,
+    "group": "sparse",
+    "hidden_xy": [
+     6.253975504128328,
+     -7.756303999701881
+    ],
+    "chosen_xy": [
+     9.855734816466896,
+     -10.89912514207494
+    ],
+    "chosen_grid_index": 86,
+    "dist_to_hidden_km": 4.780166825223226,
+    "baseline_mean_dist_km": 11.123646733155528,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 69.67250932742235
+   },
+   {
+    "slug": "cis-tashkent",
+    "name": "CIS Tashkent",
+    "nn_km": 2.3313095576221783,
+    "group": "sparse",
+    "hidden_xy": [
+     -2.2656759818697236,
+     3.5222440002985462
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 19.35427138020694,
+    "baseline_mean_dist_km": 10.129877835144857,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.59071004618103
+   },
+   {
+    "slug": "clinics-uz",
+    "name": "CLINICS UZ",
+    "nn_km": 0.4149298631859088,
+    "group": "dense",
+    "hidden_xy": [
+     -0.18383768941270204,
+     -1.6857913997014937
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 14.369789259096384,
+    "baseline_mean_dist_km": 8.72199414465095,
+    "hit2": false,
+    "baseline_p_hit2": 0.025555555555555557,
+    "delta_variance": 33.554497911738075
+   },
+   {
+    "slug": "datchik",
+    "name": "datchik",
+    "nn_km": 0.7058203398435188,
+    "group": "dense",
+    "hidden_xy": [
+     0.13387257208658657,
+     -1.055519599701784
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 14.50203545661263,
+    "baseline_mean_dist_km": 8.71882998784012,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.558379005525865
+   },
+   {
+    "slug": "dicloud-uz",
+    "name": "DICLOUD UZ",
+    "nn_km": 1.4046275104333001,
+    "group": "sparse",
+    "hidden_xy": [
+     -2.792406152250029,
+     -4.516485799701968
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 15.290910195499395,
+    "baseline_mean_dist_km": 9.48865112965089,
+    "hit2": false,
+    "baseline_p_hit2": 0.025555555555555557,
+    "delta_variance": 33.553481873835096
+   },
+   {
+    "slug": "dombirabod-by-exson",
+    "name": "Dombirabod by Exson",
+    "nn_km": 1.7426658605348386,
+    "group": "sparse",
+    "hidden_xy": [
+     -5.743767265653223,
+     -5.931832999701812
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 17.674847145249235,
+    "baseline_mean_dist_km": 10.97854133751929,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.6139717751535
+   },
+   {
+    "slug": "east-telecom-dx-campus",
+    "name": "East Telecom DX Campus",
+    "nn_km": 1.1183092675833741,
+    "group": "sparse",
+    "hidden_xy": [
+     3.344418372501576,
+     -1.5088729997019061
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 11.837061062667876,
+    "baseline_mean_dist_km": 8.911272323459562,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.85465056403722
+   },
+   {
+    "slug": "ecological-party-of-uzbekistan",
+    "name": "Ecological Party of Uzbekistan",
+    "nn_km": 1.3167240066398687,
+    "group": "sparse",
+    "hidden_xy": [
+     -1.4964827171862976,
+     -5.058298399701884
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 13.88651945247876,
+    "baseline_mean_dist_km": 9.323192862213878,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.64714357391038
+   },
+   {
+    "slug": "first-village",
+    "name": "First village",
+    "nn_km": 1.1776623372246862,
+    "group": "sparse",
+    "hidden_xy": [
+     9.17189343210942,
+     0.7689514002982849
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 11.163835637122498,
+    "baseline_mean_dist_km": 11.474129050206875,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 35.335046443202636
+   },
+   {
+    "slug": "gazeta-head-office",
+    "name": "Gazeta Head Office",
+    "nn_km": 0.8558407519367374,
+    "group": "dense",
+    "hidden_xy": [
+     3.205629153004362,
+     0.10108444029842725
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 13.147095722218525,
+    "baseline_mean_dist_km": 9.017889222088016,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.55916625805203
+   },
+   {
+    "slug": "geofizika",
+    "name": "GeoFizika",
+    "nn_km": 0.5119963861021322,
+    "group": "dense",
+    "hidden_xy": [
+     6.546603376562229,
+     0.22713880029836916
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 11.478253610040836,
+    "baseline_mean_dist_km": 10.038135044197778,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.55582613470561
+   },
+   {
+    "slug": "geologlar",
+    "name": "Geologlar",
+    "nn_km": 0.5119963861021322,
+    "group": "dense",
+    "hidden_xy": [
+     6.488077802074736,
+     -0.28150159970201677
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 11.045755182688902,
+    "baseline_mean_dist_km": 9.947688388349318,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.55578863012432
+   },
+   {
+    "slug": "home",
+    "name": "Home",
+    "nn_km": 0.32337804283098487,
+    "group": "dense",
+    "hidden_xy": [
+     6.88103523077138,
+     1.9078636002983804
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 12.898417690603845,
+    "baseline_mean_dist_km": 10.536102370160812,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.60404303054364
+   },
+   {
+    "slug": "iftikhor-yashnabad-district",
+    "name": "Iftikhor, Yashnabad district",
+    "nn_km": 2.327110034744207,
+    "group": "sparse",
+    "hidden_xy": [
+     11.086515797461866,
+     -2.1059725997020857
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -9.434816884447777
+    ],
+    "chosen_grid_index": 148,
+    "dist_to_hidden_km": 7.336255022559188,
+    "baseline_mean_dist_km": 12.531900417366451,
+    "hit2": false,
+    "baseline_p_hit2": 0.022222222222222223,
+    "delta_variance": 37.43892664233697
+   },
+   {
+    "slug": "invento-the-uzbek-international-school",
+    "name": "Invento The Uzbek International School",
+    "nn_km": 1.068122481875414,
+    "group": "sparse",
+    "hidden_xy": [
+     -3.160281191881285,
+     0.2713684002982661
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 17.928529845090363,
+    "baseline_mean_dist_km": 9.456450884202662,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.61978455142604
+   },
+   {
+    "slug": "iqair-muzrabad",
+    "name": "IQAir Muzrabad",
+    "nn_km": 0.6879869798681174,
+    "group": "dense",
+    "hidden_xy": [
+     3.9798388955013415,
+     3.0688906002984244
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 15.18180548902652,
+    "baseline_mean_dist_km": 9.942328032203056,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.57259439062871
+   },
+   {
+    "slug": "kamarniso-street",
+    "name": "Kamarniso Street",
+    "nn_km": 0.5579671792063935,
+    "group": "dense",
+    "hidden_xy": [
+     -7.758719187268414,
+     5.19191140029819
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 24.56770379354578,
+    "baseline_mean_dist_km": 13.140768664173715,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.55424823784647
+   },
+   {
+    "slug": "kapitalbank-operu",
+    "name": "Kapitalbank - Operu",
+    "nn_km": 0.44732486877008526,
+    "group": "dense",
+    "hidden_xy": [
+     -0.5851559144648728,
+     -0.790141999701617
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 15.230135005179209,
+    "baseline_mean_dist_km": 8.796765835085758,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.57382359895897
+   },
+   {
+    "slug": "karasy",
+    "name": "Karasy",
+    "nn_km": 1.2137626766242025,
+    "group": "sparse",
+    "hidden_xy": [
+     7.951217164244231,
+     2.715053800298463
+    ],
+    "chosen_xy": [
+     10.635957953894028,
+     7.404728078264597
+    ],
+    "chosen_grid_index": 837,
+    "dist_to_hidden_km": 5.403783668969974,
+    "baseline_mean_dist_km": 11.284109383982518,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 40.14268507608239
+   },
+   {
+    "slug": "liam",
+    "name": "Liam",
+    "nn_km": 1.1776623372246862,
+    "group": "sparse",
+    "hidden_xy": [
+     8.084989905927891,
+     1.222304800298407
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 11.866441685314907,
+    "baseline_mean_dist_km": 10.950590370549035,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.5540014042193
+   },
+   {
+    "slug": "mehnatobod-2-tor-uzbekiston-mah",
+    "name": "Mehnatobod 2-tor, Uzbekiston mah.",
+    "nn_km": 1.0283721877287666,
+    "group": "sparse",
+    "hidden_xy": [
+     -7.708554409136448,
+     3.35638300029854
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 23.422993227564454,
+    "baseline_mean_dist_km": 12.348955583261194,
+    "hit2": false,
+    "baseline_p_hit2": 0.02666666666666667,
+    "delta_variance": 33.554294713019196
+   },
+   {
+    "slug": "mmm",
+    "name": "MMM",
+    "nn_km": 0.4683351467816775,
+    "group": "dense",
+    "hidden_xy": [
+     -8.168398208674923,
+     4.373663800298527
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 24.392330908282318,
+    "baseline_mean_dist_km": 13.022596062033045,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.55413997111645
+   },
+   {
+    "slug": "mob-057",
+    "name": "MOB 057",
+    "nn_km": 0.6888139479291885,
+    "group": "dense",
+    "hidden_xy": [
+     -0.7523718415694489,
+     -2.2607761997017253
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 14.511429871329634,
+    "baseline_mean_dist_km": 8.790782174853051,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.55668475515795
+   },
+   {
+    "slug": "mobiuz",
+    "name": "MOBIUZ",
+    "nn_km": 0.11990554732716295,
+    "group": "dense",
+    "hidden_xy": [
+     -0.0249825586636518,
+     -0.049296199701379405
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 15.273099531486064,
+    "baseline_mean_dist_km": 8.82384994802947,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.5709863494079
+   },
+   {
+    "slug": "moyqurgon-st",
+    "name": "Moyqurgon St",
+    "nn_km": 1.7898738387908666,
+    "group": "sparse",
+    "hidden_xy": [
+     -0.9037022555999517,
+     5.4219053202981256
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 19.869388290150134,
+    "baseline_mean_dist_km": 10.793085455340673,
+    "hit2": false,
+    "baseline_p_hit2": 0.025555555555555557,
+    "delta_variance": 33.567430818600315
+   },
+   {
+    "slug": "new-tone-school",
+    "name": "New Tone School",
+    "nn_km": 0.42547153540239113,
+    "group": "dense",
+    "hidden_xy": [
+     1.1538897274262827,
+     -5.721742399701909
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 11.183679245412895,
+    "baseline_mean_dist_km": 9.303910509050919,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.904078310114244
+   },
+   {
+    "slug": "nozimahonim-5-pr-19",
+    "name": "Nozimahonim 5 pr 19",
+    "nn_km": 0.25486933081619034,
+    "group": "dense",
+    "hidden_xy": [
+     -7.700193612780922,
+     4.384721200298108
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 24.02472743041638,
+    "baseline_mean_dist_km": 12.74403659685126,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.55458937922684
+   },
+   {
+    "slug": "optikom-internet-provider-office",
+    "name": "Optikom Internet Provider office",
+    "nn_km": 4.9375571751,
+    "group": "sparse",
+    "hidden_xy": [
+     -5.986230359955155,
+     -10.863433399702103
+    ],
+    "chosen_xy": [
+     -7.309174206930074,
+     -10.89912514207494
+    ],
+    "chosen_grid_index": 64,
+    "dist_to_hidden_km": 1.3234252236988702,
+    "baseline_mean_dist_km": 13.433797728939382,
+    "hit2": true,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.88678435156406
+   },
+   {
+    "slug": "oscar-boutique-hotel",
+    "name": "Oscar Boutique hotel",
+    "nn_km": 1.3167240066398687,
+    "group": "sparse",
+    "hidden_xy": [
+     -0.5015479509119907,
+     -4.195821199701537
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 13.329924816744581,
+    "baseline_mean_dist_km": 8.987893512986606,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 34.056619037617615
+   },
+   {
+    "slug": "rakat",
+    "name": "Rakat",
+    "nn_km": 0.6377715272037288,
+    "group": "dense",
+    "hidden_xy": [
+     -1.605173069804569,
+     -1.7300209997013907
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 15.515727173444885,
+    "baseline_mean_dist_km": 8.914176378119183,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.58186321718957
+   },
+   {
+    "slug": "risovii",
+    "name": "risovii",
+    "nn_km": 0.6063938788774373,
+    "group": "dense",
+    "hidden_xy": [
+     1.714063083228692,
+     -5.489536999702056
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 10.770769832939227,
+    "baseline_mean_dist_km": 9.256697354395472,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.665991146831644
+   },
+   {
+    "slug": "sabzavot",
+    "name": "Sabzavot",
+    "nn_km": 2.9317877167065167,
+    "group": "sparse",
+    "hidden_xy": [
+     3.4698303178308993,
+     7.558195000298175
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 19.42488097321565,
+    "baseline_mean_dist_km": 12.228573494153343,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.87335150880568
+   },
+   {
+    "slug": "safia",
+    "name": "Safia",
+    "nn_km": 1.1081028637839052,
+    "group": "sparse",
+    "hidden_xy": [
+     -8.812179528029025,
+     3.4558996002979154
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 24.387889968184094,
+    "baseline_mean_dist_km": 13.08528801233638,
+    "hit2": false,
+    "baseline_p_hit2": 0.025555555555555557,
+    "delta_variance": 33.55504969340132
+   },
+   {
+    "slug": "sarf-gaz-hisoblagichlari-sarf-ultrasonic-gas-meters",
+    "name": "SARF GAZ HISOBLAGICHLARI / SARF ULTRASONIC GAS METERS",
+    "nn_km": 1.7102747254052502,
+    "group": "sparse",
+    "hidden_xy": [
+     -3.0432300429074877,
+     -6.20826799970156
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 14.991527603890903,
+    "baseline_mean_dist_km": 10.02937459120755,
+    "hit2": false,
+    "baseline_p_hit2": 0.025555555555555557,
+    "delta_variance": 33.673132399705324
+   },
+   {
+    "slug": "stavr",
+    "name": "Stavr",
+    "nn_km": 2.495837443173908,
+    "group": "sparse",
+    "hidden_xy": [
+     -5.058181964522679,
+     7.735113400298549
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 24.328774413150718,
+    "baseline_mean_dist_km": 13.285460142105359,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.628116089013574
+   },
+   {
+    "slug": "swiss-embassy-in-tashkent",
+    "name": "Swiss Embassy in Tashkent",
+    "nn_km": 1.1940329450409026,
+    "group": "sparse",
+    "hidden_xy": [
+     -1.6887810333574511,
+     -3.0016219997019626
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 14.935938496638824,
+    "baseline_mean_dist_km": 8.991862683700898,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.551996720579794
+   },
+   {
+    "slug": "tashkent-international-school",
+    "name": "Tashkent International School",
+    "nn_km": 0.42547153540239113,
+    "group": "dense",
+    "hidden_xy": [
+     1.0870033565844524,
+     -5.301561199702102
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 11.41771103722893,
+    "baseline_mean_dist_km": 9.178589964053009,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.60934757449021
+   },
+   {
+    "slug": "tashselmash",
+    "name": "Tashselmash",
+    "nn_km": 0.10772186873206979,
+    "group": "dense",
+    "hidden_xy": [
+     2.245809731422551,
+     -1.2998881397015682
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 12.756209059317978,
+    "baseline_mean_dist_km": 8.757073055805826,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.64189685427153
+   },
+   {
+    "slug": "the-choyxona",
+    "name": "THE CHOYXONA",
+    "nn_km": 0.8054293847041961,
+    "group": "dense",
+    "hidden_xy": [
+     2.683915460437609,
+     1.6535434002985803
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 14.696156778201859,
+    "baseline_mean_dist_km": 9.256224213427329,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.56650064641903
+   },
+   {
+    "slug": "tiklanish-st",
+    "name": "Tiklanish St",
+    "nn_km": 0.6310700009384133,
+    "group": "dense",
+    "hidden_xy": [
+     -2.7506021704735883,
+     6.784177000298408
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 22.091608519170332,
+    "baseline_mean_dist_km": 11.938618248463227,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.5705222040601
+   },
+   {
+    "slug": "trilliant-business-center",
+    "name": "Trilliant Business Center",
+    "nn_km": 0.15854575560073006,
+    "group": "dense",
+    "hidden_xy": [
+     0.04190381217936677,
+     -0.19304239970143722
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 15.127902551616026,
+    "baseline_mean_dist_km": 8.800975554206268,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.57250259073287
+   },
+   {
+    "slug": "tuzel",
+    "name": "Tuzel",
+    "nn_km": 2.327110034744207,
+    "group": "sparse",
+    "hidden_xy": [
+     8.820739985189215,
+     -1.5752173997017516
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 8.975218364558826,
+    "baseline_mean_dist_km": 11.041255713899538,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.55938446788063
+   },
+   {
+    "slug": "uchtepa",
+    "name": "Uchtepa",
+    "nn_km": 4.043799300379253,
+    "group": "sparse",
+    "hidden_xy": [
+     -8.930066756638613,
+     -2.406733879701699
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 21.775928955148757,
+    "baseline_mean_dist_km": 12.26377319711434,
+    "hit2": false,
+    "baseline_p_hit2": 0.02666666666666667,
+    "delta_variance": 33.54882847967729
+   },
+   {
+    "slug": "undp-uzbekistan",
+    "name": "UNDP UZBEKISTAN",
+    "nn_km": 0.3813907226743503,
+    "group": "dense",
+    "hidden_xy": [
+     -0.6520422853067032,
+     -1.232437999701372
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 15.015588421323375,
+    "baseline_mean_dist_km": 8.778729244344696,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.567939940596645
+   },
+   {
+    "slug": "uzbek-japan-innovation-center-of-youth",
+    "name": "Uzbek-Japan Innovation Center of Youth",
+    "nn_km": 1.3888968161560642,
+    "group": "sparse",
+    "hidden_xy": [
+     -6.111642305284478,
+     3.8318512002986105
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 22.431932961505037,
+    "baseline_mean_dist_km": 11.65256494681453,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.55876723060913
+   },
+   {
+    "slug": "uzinfocom-greenzone",
+    "name": "Uzinfocom Greenzone",
+    "nn_km": 0.05352052024978457,
+    "group": "dense",
+    "hidden_xy": [
+     4.531651454947037,
+     2.593422400298354
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 14.499116813893586,
+    "baseline_mean_dist_km": 9.911464921669847,
+    "hit2": false,
+    "baseline_p_hit2": 0.025555555555555557,
+    "delta_variance": 33.563645480717845
+   },
+   {
+    "slug": "uznews-main-office",
+    "name": "UzNews Main Office",
+    "nn_km": 0.11990554732716295,
+    "group": "dense",
+    "hidden_xy": [
+     -0.09186892950548223,
+     0.05022040029799582
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 15.38915903040706,
+    "baseline_mean_dist_km": 8.842318117878381,
+    "hit2": false,
+    "baseline_p_hit2": 0.024444444444444446,
+    "delta_variance": 33.5689720367578
+   },
+   {
+    "slug": "xalqlar-dostligi",
+    "name": "Xalqlar Dostligi",
+    "nn_km": 1.068122481875414,
+    "group": "sparse",
+    "hidden_xy": [
+     -3.43284315306216,
+     -0.7613927597019197
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 17.57721318338359,
+    "baseline_mean_dist_km": 9.422632127340734,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.55528754280173
+   },
+   {
+    "slug": "z7",
+    "name": "Z7",
+    "nn_km": 1.069375123987089,
+    "group": "sparse",
+    "hidden_xy": [
+     3.9129525246583228,
+     1.6867156002981103
+    ],
+    "chosen_xy": [
+     11.416181091321164,
+     -10.166971013261358
+    ],
+    "chosen_grid_index": 118,
+    "dist_to_hidden_km": 14.028839055889986,
+    "baseline_mean_dist_km": 9.486612399158538,
+    "hit2": false,
+    "baseline_p_hit2": 0.023333333333333334,
+    "delta_variance": 33.56508882390434
+   }
+  ],
+  "summary": {
+   "median_dist_km": 14.950725905835984,
+   "mean_dist_km": 15.496776118186924,
+   "p90_dist_km": 23.31611233335016,
+   "hit2_rate": 0.014925373134328358,
+   "baseline_mean_dist_km": 10.267915066727905,
+   "baseline_hit2_rate": 0.024378109452736323,
+   "corr_nn_dist": -0.11500864141545732,
+   "sparse_n": 34,
+   "sparse_median_dist_km": 15.825938117410537,
+   "dense_n": 33,
+   "dense_median_dist_km": 14.525572006209234,
+   "sparse_hit2_rate": 0.029411764705882353,
+   "dense_hit2_rate": 0.0
+  }
+ },
+ "group_isolated5": {
+  "label": "5 самых изолированных станций",
+  "hidden_indices": [
+   45,
+   60,
+   49,
+   52,
+   19
+  ],
+  "hidden_slugs": [
+   "optikom-internet-provider-office",
+   "uchtepa",
+   "sabzavot",
+   "stavr",
+   "cis-tashkent"
+  ],
+  "hidden_names": [
+   "Optikom Internet Provider office",
+   "Uchtepa",
+   "Sabzavot",
+   "Stavr",
+   "CIS Tashkent"
+  ],
+  "chosen_xy": [
+   [
+    11.416181091321164,
+    -10.166971013261358
+   ],
+   [
+    -7.309174206930074,
+    -10.89912514207494
+   ],
+   [
+    9.855734816466896,
+    7.404728078264597
+   ],
+   [
+    1.2732803047684094,
+    -11.631279270888522
+   ],
+   [
+    -10.430066756638613,
+    -7.238354498007033
+   ]
+  ],
+  "greedy_history": [
+   182.74727337765944,
+   148.76484755834827,
+   114.99754636800753,
+   82.017979485463,
+   56.461950867969335,
+   46.086842486786736
+  ],
+  "hidden_to_selected_km": [
+   1.3234252236988702,
+   5.059106422999344,
+   6.387748301385859,
+   14.917575815503598,
+   12.728011720519882
+  ],
+  "hidden_to_selected_median_km": 6.387748301385859,
+  "hidden_to_selected_mean_km": 8.08317349682151,
+  "baseline_mean_km": 5.762835906417083,
+  "baseline_ci95": [
+   3.255341590215874,
+   9.556746146421839
+  ],
+  "total_variance_hidden": 126.39480133127125,
+  "total_variance_greedy": 46.086842486786736
+ },
+ "group_random5_seed0": {
+  "label": "5 случайных станций (seed=0)",
+  "hidden_indices": [
+   17,
+   20,
+   33,
+   40,
+   53
+  ],
+  "hidden_slugs": [
+   "central-park",
+   "clinics-uz",
+   "iqair-muzrabad",
+   "mob-057",
+   "swiss-embassy-in-tashkent"
+  ],
+  "hidden_names": [
+   "Central park",
+   "CLINICS UZ",
+   "IQAir Muzrabad",
+   "MOB 057",
+   "Swiss Embassy in Tashkent"
+  ],
+  "chosen_xy": [
+   [
+    11.416181091321164,
+    -10.166971013261358
+   ],
+   [
+    10.635957953894028,
+    7.404728078264597
+   ],
+   [
+    2.053503442195545,
+    -11.631279270888522
+   ],
+   [
+    -9.649843619211477,
+    -10.166971013261358
+   ],
+   [
+    7.5150654041854885,
+    -11.631279270888522
+   ]
+  ],
+  "greedy_history": [
+   126.90064239825642,
+   93.32154023518888,
+   65.89853666126555,
+   42.45911122716416,
+   29.46529706446745,
+   21.762763017056386
+  ],
+  "hidden_to_selected_km": [
+   11.240973679511818,
+   10.194038666549895,
+   7.943765326017279,
+   9.781577782503417,
+   9.406151057372405
+  ],
+  "hidden_to_selected_median_km": 9.781577782503417,
+  "hidden_to_selected_mean_km": 9.713301302390963,
+  "baseline_mean_km": 4.710493622108611,
+  "baseline_ci95": [
+   1.779697779411422,
+   8.949646794717294
+  ],
+  "total_variance_hidden": 126.39480133127128,
+  "total_variance_greedy": 21.762763017056386
+ }
+}

@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{russian}
+\setotherlanguage{english}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+
+\title{\textbf{Final Project Proposal}\\[4pt]
+\large Восстановление карты загрязнения воздуха Ташкента по данным датчиков\\и оптимизация размещения новых датчиков}
+\author{Таджиев Георгий\\Курс «Оптимизация и численные методы», филиал МГУ в г.~Ташкенте}
+\date{осень 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\section{Мотивация}
+В Ташкенте зимой наблюдается сильное загрязнение воздуха (PM2.5). Сеть датчиков (IQAir, OpenAQ) распределена неравномерно: центр и восток города покрыты плотно, окраины (юго-запад, запад, север) практически не измеряются. Состояние воздуха там неизвестно.
+
+\section{Цель}
+По точечным измерениям построить непрерывную карту PM2.5 по городу и определить, куда поставить $k$ новых датчиков, чтобы максимально снизить ошибку карты.
+
+\section{Постановка задач}
+\textbf{Задача 1 (восстановление поля).} Дано $n$ датчиков с координатами $x_i$ и значениями $y_i$. Ищем
+\[
+f(x)=\sum_{j=1}^{n} w_j\,\varphi(\lVert x-c_j\rVert),\qquad \varphi(r)=e^{-r^2/2s^2},
+\]
+где $c_j=x_j$~--- центры радиальных базисных функций (RBF). Веса определяются системой $\Phi w=y$, $\Phi_{ij}=\varphi(\lVert x_i-x_j\rVert)$. В областях со сгущением датчиков матрица $\Phi$ плохо обусловлена.
+
+\textbf{Задача 2 (оптимизация размещения).} Выбрать $k$ точек, минимизирующих суммарную дисперсию прогноза по городу:
+\[
+\sigma^2(x)=k(x,x)-k_x^{\top}(K+\lambda I)^{-1}k_x .
+\]
+Эта величина зависит только от расположения датчиков, но не от измеренных значений.
+
+\section{Методы}
+\begin{itemize}
+  \item Анализ обусловленности $\Phi$ через SVD: сингулярные числа, число обусловленности $\sigma_{\max}/\sigma_{\min}$.
+  \item Регуляризация Тихонова: $\min_w \lVert\Phi w-y\rVert^2+\lambda\lVert w\rVert^2$; решение через QR-разложение расширенной системы $\begin{bmatrix}\Phi\\ \sqrt{\lambda}I\end{bmatrix}w=\begin{bmatrix}y\\0\end{bmatrix}$. Сравнение с нормальными уравнениями и наивной интерполяцией (IDW).
+  \item Подбор $\lambda$ и $s$ кросс-валидацией (leave-one-out).
+  \item Жадный выбор точек по максимальному снижению суммарной дисперсии с последующим уточнением градиентным спуском по координатам.
+\end{itemize}
+
+\section{Данные}
+Открытые данные PM2.5 по Ташкенту (OpenAQ, IQAir), усреднённые за неделю для снижения влияния шума и разовых выбросов. Географические координаты переводятся в километры.
+
+\section{Ожидаемые результаты и оценка}
+\begin{itemize}
+  \item Карта PM2.5 и карта неопределённости по городу.
+  \item RMSE на отложенных датчиках: регуляризованный метод против IDW и против $\lambda=0$.
+  \item Кривая «суммарная дисперсия против числа новых датчиков» (убывающая отдача).
+  \item Список рекомендуемых районов для новых датчиков. Валидация: скрыть часть существующих датчиков и проверить, возвращает ли алгоритм их в области с реальной потребностью.
+\end{itemize}
+
+\section{Инструменты}
+Python (numpy, scipy, matplotlib).
+
+\section{План работы}
+\begin{enumerate}
+  \item Сбор и очистка данных.
+  \item Построение $\Phi$, анализ SVD и обусловленности.
+  \item Регуляризация, подбор $\lambda$, $s$, сравнение методов.
+  \item Оптимизация размещения и итоговые графики.
+  \item Отчёт и презентация.
+\end{enumerate}
+
+\end{document}

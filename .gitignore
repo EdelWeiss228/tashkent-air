@@ -1,0 +1,9 @@
+# Секреты и локальное окружение
+.env
+.venv/
+AGENTS.md
+
+# Кэши Python и служебные файлы ОС
+__pycache__/
+*.pyc
+.DS_Store
