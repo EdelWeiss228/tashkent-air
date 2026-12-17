@@ -7,3 +7,5 @@ AGENTS.md
 __pycache__/
 *.pyc
 .DS_Store
+web.log
+web.pid

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PM2.5 Ташкент — поле и размещение датчиков</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230ea5e9'/%3E%3Cpath d='M14 40c8-14 16-14 24-4s12 8 12 8' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/leaflet.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar" id="sidebar">
+    <header class="brand">
+      <div class="brand-kicker">Курсовой проект · Оптимизация и численные методы</div>
+      <h1>PM2.5 Ташкента</h1>
+      <p class="subtitle">RBF + регуляризация Тихонова · размещение новых датчиков</p>
+      <div class="badges">
+        <span class="badge" id="snapshot-badge">загрузка…</span>
+        <span class="badge badge-soft" id="stations-badge">—</span>
+      </div>
+    </header>
+
+    <section class="panel controls">
+      <div class="control-head">
+        <label for="k-range">Количество новых датчиков</label>
+        <div class="num-wrap">
+          <input id="k-number" type="number" min="1" max="15" step="1" value="5" class="num-input" aria-label="Количество новых датчиков">
+          <span class="num-suffix">шт.</span>
+        </div>
+      </div>
+      <input id="k-range" type="range" min="1" max="15" step="1" value="5" class="range range-accent">
+      <div class="hint">Жадный выбор по минимуму суммарной дисперсии Σσ²(x); карта обновляется сразу.</div>
+
+      <div class="divider"></div>
+
+      <div class="control-head">
+        <label for="s-range">Масштаб ядра <i>s</i>, км</label>
+        <div class="num-wrap">
+          <input id="s-number" type="number" min="1" max="100" step="0.05" value="5.75" class="num-input" aria-label="Масштаб ядра s в километрах">
+          <span class="num-suffix">км</span>
+        </div>
+      </div>
+      <input id="s-range" type="range" min="1" max="100" step="0.05" value="5.75" class="range">
+      <div class="range-scale"><span>1</span><span>локальный масштаб</span><span>100</span></div>
+
+      <div class="control-head mt">
+        <label for="lam-range">Регуляризация <i>λ</i></label>
+        <input id="lam-number" type="number" min="0.00000001" max="1" step="any" value="0.001" class="num-input num-wide" aria-label="Параметр регуляризации lambda">
+      </div>
+      <input id="lam-range" type="range" min="-8" max="-1" step="0.05" value="-3" class="range">
+      <div class="range-scale"><span>10⁻⁸</span><span id="lam-readout">λ = 0.001</span><span>10⁻¹</span></div>
+
+      <div class="row-actions">
+        <button type="button" id="reset-btn" class="btn btn-ghost" title="s=5.75 км, λ=0.001, k=5">Параметры LOO-CV</button>
+        <label class="toggle" title="Уточнение координат первых k точек методом L-BFGS-B">
+          <input id="refine-toggle" type="checkbox" checked>
+          <span class="toggle-track"></span>
+          <span class="toggle-label">L-BFGS-B</span>
+        </label>
+      </div>
+      <div class="hint">Оптимум LOO-CV на снимке: <b>s = 5.75 км, λ = 0.001</b>. Уточнение L-BFGS-B считается в фоне после жадного выбора.</div>
+    </section>
+
+    <section class="panel stats-panel">
+      <div class="panel-title">Показатели</div>
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-label">LOO RMSE</div>
+          <div class="stat-value" id="stat-rmse">—</div>
+          <div class="stat-unit">мкг/м³</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Σσ² до</div>
+          <div class="stat-value" id="stat-before">—</div>
+          <div class="stat-unit">базовая сеть</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Σσ² после</div>
+          <div class="stat-value" id="stat-after">—</div>
+          <div class="stat-unit" id="stat-after-sub">k датчиков</div>
+        </div>
+        <div class="stat stat-accent">
+          <div class="stat-label">Снижение</div>
+          <div class="stat-value" id="stat-reduction">—</div>
+          <div class="stat-unit">от исходной</div>
+        </div>
+      </div>
+      <div class="mode-row">
+        <span class="mode-dot" id="mode-dot"></span>
+        <span id="mode-text">—</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title-row">
+        <div class="panel-title">Кривая Σσ²(k)</div>
+        <div class="mini-legend">
+          <span><i class="dot dot-cyan"></i>жадный</span>
+          <span id="refined-legend" class="hidden"><i class="dot dot-amber"></i>L-BFGS-B</span>
+        </div>
+      </div>
+      <canvas id="curve-canvas" class="curve-canvas" height="132"></canvas>
+      <div class="curve-caption" id="curve-caption">—</div>
+    </section>
+
+    <section class="panel points-panel">
+      <div class="panel-title-row">
+        <div class="panel-title">Рекомендуемые точки</div>
+        <label class="check-small" title="Показать исходные позиции жадного выбора, если включено уточнение">
+          <input id="show-greedy" type="checkbox">
+          <span>жадные позиции</span>
+        </label>
+      </div>
+      <ol class="points-list" id="points-list">
+        <li class="points-empty">Загрузка…</li>
+      </ol>
+    </section>
+
+    <footer class="sidebar-footer">
+      Источник: IQAir, снимок 9–15.12.2026, 67 станций после чистки.
+      PM2.5 в мкг/м³. Расчёт на сервере в реальном времени.
+    </footer>
+  </aside>
+
+  <main class="map-wrap">
+    <div id="map" aria-label="Карта поля PM2.5 и размещения датчиков"></div>
+
+    <div class="map-topbar">
+      <div class="segmented" id="layer-switch" role="group" aria-label="Слой карты">
+        <button type="button" data-layer="field" class="active">Поле PM2.5</button>
+        <button type="button" data-layer="variance">Дисперсия σ²</button>
+        <button type="button" data-layer="none">Скрыть</button>
+      </div>
+      <button type="button" id="fit-btn" class="btn btn-map" title="Вписать область в окно карты">Вписать</button>
+    </div>
+
+    <div class="map-status" id="map-status">
+      <span class="spinner" id="status-spinner"></span>
+      <span id="status-text">Загрузка данных…</span>
+    </div>
+
+    <div class="map-legend" id="legend">
+      <div class="legend-title" id="legend-title">PM2.5, мкг/м³</div>
+      <div class="legend-bar" id="legend-bar"></div>
+      <div class="legend-scale"><span id="legend-min">—</span><span id="legend-max">—</span></div>
+    </div>
+
+    <div class="map-hint">Клик по маркеру — подробности · колёсико — масштаб</div>
+  </main>
+</div>
+
+<script src="/static/leaflet.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
