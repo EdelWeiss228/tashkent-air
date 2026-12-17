@@ -593,7 +593,7 @@ cd ~/Projects/tashkent-air
   `figures/placement_map.png`, `figures/placement_map_greedy.png`,
   `figures/validation_loo_placement.png`, `figures/validation_group5.png`,
   `figures/reference_vs_lowcost.png`.
-- **Журнал:** `JOURNAL.md` — полная хронология шагов 0–32, включая отклонённые
+- **Журнал:** `JOURNAL.md` — полная хронология шагов 0–33, включая отклонённые
   источники, тупиковую грубую сетку $s$, отрицательный результат H2 и
   разработку веб-интерфейса.
 
@@ -654,7 +654,9 @@ cd ~/Projects/tashkent-air
   станции; клик по элементу списка переводит карту к точке.
 - **Показатели** — LOO RMSE (4.92), $\sum\sigma^2$ до/после (база 648.63 на
   3836 точках внутри границы), снижение в %, режим (жадный/уточнённый),
-  кривая $\sum\sigma^2(k)$ и список точек.
+  кривая $\sum\sigma^2(k)$ и список точек. Номер точки — шаг жадного выбора;
+  после L-BFGS-B координаты сдвигаются, номера сохраняются (близкие номера
+  могут оказаться рядом, см. `JOURNAL.md`, шаг 33).
 
 API: `GET /api/meta`, `GET /api/state?k=5&s=5.75&lam=0.001&refine=0|1`,
 `GET /api/health`; ответы сжимаются gzip. Запуск:
