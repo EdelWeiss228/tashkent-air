@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Задача 2: оптимальное размещение k новых датчиков.
 
-Жадный алгоритм по суммарной дисперсии σ²(x) на сетке + уточнение координат
-L-BFGS-B. Используется быстрая формула прироста (rank-one update):
+Жадный алгоритм по суммарной дисперсии σ²(x) на сетке внутри границ города
+Ташкента (OSM relation 2216724) + уточнение координат L-BFGS-B с аналитическим
+градиентом. Для сравнения сохранён режим прямоугольного домена bbox + pad.
 
-  при добавлении точки c в дизайн D (A = K_DD + λI, B = K_DG, h_c = k(c, G))
-  уменьшение суммарной дисперсии равно
-      || h_c - (A^{-1} b_c)^T B ||² / (1 + λ - b_c^T A^{-1} b_c),
-  где b_c = k(D, c).
+Формула прироста при добавлении кандидата c к дизайну D
+(A = K_DD + λI, B = K_DG, h_c = k(c, G), b_c = k(D, c)):
+
+    ||h_c - (A^{-1} b_c)^T B||² / (1 + λ - b_c^T A^{-1} b_c).
 
 Запуск:
-  python src/run_placement.py --k 10 --grid 60 --cand-step 2
+  .venv/bin/python src/run_placement.py --k 10 --domain city
+  .venv/bin/python src/run_placement.py --k 10 --domain rect --pad 1.5
 """
 
 from __future__ import annotations
@@ -30,10 +32,12 @@ from scipy.linalg import cho_factor, cho_solve  # noqa: E402
 from scipy.optimize import minimize  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from domain import build_domain, points_in_polygons  # noqa: E402
 from rbf import (  # noqa: E402
     kernel,
     project_km,
     total_variance,
+    total_variance_and_grad,
     variance_field,
 )
 
@@ -43,7 +47,7 @@ RES = ROOT / "results"
 FIG = ROOT / "figures"
 
 
-def load_snapshot(tag: str) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+def load_snapshot(tag: str):
     path = DATA / f"snapshot_{tag}.csv"
     with path.open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
@@ -51,7 +55,7 @@ def load_snapshot(tag: str) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndar
     lon = np.array([float(r["lon"]) for r in rows])
     y = np.array([float(r["pm25"]) for r in rows])
     x, yk, origin = project_km(lat, lon)
-    return np.column_stack([x, yk]), y, lat, lon
+    return np.column_stack([x, yk]), y, lat, lon, origin, rows
 
 
 def greedy_fast(
@@ -62,7 +66,7 @@ def greedy_fast(
     lam: float,
     k_max: int,
 ):
-    """Точный жадный выбор по total variance с быстрым пересчётом."""
+    """Точный жадный выбор по total variance с пересчётом на каждом шаге."""
     design = stations_xy.copy()
     avail = candidates_xy.copy()
     M = len(grid_xy)
@@ -70,7 +74,6 @@ def greedy_fast(
 
     A = kernel(design, design, s) + lam * np.eye(len(design))
     B = kernel(design, grid_xy, s)  # n × M
-    # начальная суммарная дисперсия
     cf = cho_factor(A, lower=True)
     v0 = cho_solve(cf, B)  # n × M
     base_var = float(M - np.sum(B * v0))
@@ -79,15 +82,12 @@ def greedy_fast(
     for step in range(k_max):
         if len(avail) == 0:
             break
-        # K_Dcand (n × C), H = K_cand,G (C × M)
         Kdc = kernel(design, avail, s)
         H = kernel(avail, grid_xy, s)
         Q = cho_solve(cf, Kdc)  # n × C
         sden = 1.0 + lam - np.sum(Kdc * Q, axis=0)  # C
-        # предсказание старым дизайном в точках сетки: Q^T B (C × M)
-        diff = H - Q.T @ B
+        diff = H - Q.T @ B  # C × M
         dec = np.sum(diff * diff, axis=1) / sden
-        # страховка от численного шума
         best = int(np.argmax(dec))
         chosen.append(avail[best].copy())
         history.append(history[-1] - float(dec[best]))
@@ -97,7 +97,6 @@ def greedy_fast(
         A = kernel(design, design, s) + lam * np.eye(len(design))
         B = kernel(design, grid_xy, s)
         cf = cho_factor(A, lower=True)
-        # пересчёт точного значения, чтобы не копить ошибку
         v = cho_solve(cf, B)
         history[-1] = float(M - np.sum(B * v))
         if step == 0 or (step + 1) % 5 == 0:
@@ -110,11 +109,29 @@ def greedy_fast(
     return np.array(chosen), np.array(history)
 
 
+def snap_outside(pts: np.ndarray, candidates: np.ndarray, polygons) -> tuple[np.ndarray, int]:
+    """Возвращает точки внутрь полигона: внешние — в ближайшего кандидата."""
+    out = np.asarray(pts, dtype=float).copy()
+    inside = points_in_polygons(out, polygons)
+    idx = np.where(~inside)[0]
+    for i in idx:
+        d = np.linalg.norm(candidates - out[i], axis=1)
+        out[i] = candidates[int(np.argmin(d))]
+    return out, int(len(idx))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--k", type=int, default=10, help="сколько новых датчиков оптимизируем")
-    ap.add_argument("--grid", type=int, default=60, help="сетка N×N для жадного шага")
+    ap.add_argument(
+        "--domain",
+        choices=["city", "rect"],
+        default="city",
+        help="city — полигон Ташкента (по умолчанию), rect — старый bbox + pad",
+    )
+    ap.add_argument("--grid", type=int, default=None, help="сетка N×N (по умолчанию 80 city / 60 rect)")
     ap.add_argument("--cand-step", type=int, default=2, help="прореживание кандидатов на сетке")
+    ap.add_argument("--pad", type=float, default=None, help="отступ домена, км (0.3 city / 1.5 rect)")
     ap.add_argument("--refine-k", type=int, default=5, help="для скольких точек делать L-BFGS-B")
     ap.add_argument("--s", type=float, default=None)
     ap.add_argument("--lam", type=float, default=None)
@@ -128,19 +145,34 @@ def main() -> None:
     s = float(args.s if args.s is not None else field["best"]["s_km"])
     lam = float(args.lam if args.lam is not None else field["best"]["lambda"])
 
-    xy, y, lat, lon = load_snapshot(tag)
+    xy, y, lat, lon, origin, rows = load_snapshot(tag)
+    origin_field = tuple(float(v) for v in field["origin_latlon"])
+    if not np.allclose(origin, origin_field, atol=1e-12):
+        raise SystemExit(f"Проекция не совпадает с field_latest: {origin} != {origin_field}")
     n = len(xy)
-    print(f"Снимок {tag}: n={n}, s={s:g} км, λ={lam:.3g}")
 
-    pad = 1.5
-    xmin, xmax = xy[:, 0].min() - pad, xy[:, 0].max() + pad
-    ymin, ymax = xy[:, 1].min() - pad, xy[:, 1].max() + pad
-    gx = np.linspace(xmin, xmax, args.grid)
-    gy = np.linspace(ymin, ymax, args.grid)
-    GX, GY = np.meshgrid(gx, gy)
-    grid = np.column_stack([GX.ravel(), GY.ravel()])
-    cand = grid.reshape(args.grid, args.grid, 2)[:: args.cand_step, :: args.cand_step].reshape(-1, 2)
-    print(f"Сетка {args.grid}×{args.grid} = {len(grid)}, кандидатов {len(cand)}, k={args.k}")
+    domain = build_domain(
+        xy,
+        origin_field,
+        kind=args.domain,
+        grid_n=args.grid,
+        cand_step=args.cand_step,
+        pad_km=args.pad,
+    )
+    grid = domain["grid"]
+    grid_full = domain["grid_full"]
+    mask = domain["mask"]
+    shape = domain["shape"]
+    cand = domain["candidates"]
+    xmin, xmax, ymin, ymax = domain["bounds"]
+    polygons = domain["polygons_xy"]
+
+    print(f"Снимок {tag}: n={n}, s={s:g} км, λ={lam:.3g}")
+    print(
+        f"Домен {args.domain}: сетка {domain['grid_n']}×{domain['grid_n']} "
+        f"({len(grid)} точек внутри), кандидатов {len(cand)}, "
+        f"отступ {domain['pad_km']:g} км"
+    )
 
     # --- базовое поле дисперсии
     var0 = variance_field(xy, grid, s, lam)
@@ -150,30 +182,41 @@ def main() -> None:
     # --- жадный выбор и кривая
     chosen_greedy, hist = greedy_fast(xy, cand, grid, s, lam, args.k)
 
-    # --- уточнение координат L-BFGS-B
+    # --- уточнение координат L-BFGS-B (аналитический градиент)
     kref = min(args.refine_k, args.k)
     init = chosen_greedy[:kref]
-    bounds = ((xmin, xmax), (ymin, ymax))
+    greedy_ref = float(total_variance(np.vstack([xy, init]), grid, s, lam))
 
-    def obj(z):
-        pts = z.reshape(kref, 2)
-        design = np.vstack([xy, pts])
-        return total_variance(design, grid, s, lam)
+    def fg(z):
+        return total_variance_and_grad(xy, z.reshape(kref, 2), grid, s, lam)
 
-    x0 = init.ravel()
     res = minimize(
-        obj,
-        x0,
+        fg,
+        init.ravel(),
+        jac=True,
         method="L-BFGS-B",
-        bounds=[bounds[0], bounds[1]] * kref,
-        options={"maxiter": 300, "ftol": 1e-10},
+        bounds=[(xmin, xmax), (ymin, ymax)] * kref,
+        options={"maxiter": 200, "ftol": 1e-10},
     )
-    refined = res.x.reshape(kref, 2)
-    t_ref = float(obj(res.x))
-    t_greedy_ref = float(obj(init.ravel()))
+    refined = np.asarray(res.x, dtype=float).reshape(kref, 2)
+    snapped = 0
+    if polygons is not None:
+        refined, snapped = snap_outside(refined, cand, polygons)
+    t_ref = float(total_variance(np.vstack([xy, refined]), grid, s, lam))
+    used_greedy = False
+    if not np.isfinite(t_ref) or t_ref >= greedy_ref:
+        refined = init.copy()
+        t_ref = greedy_ref
+        used_greedy = True
+    inside_n = (
+        int(points_in_polygons(refined, polygons).sum())
+        if polygons is not None
+        else kref
+    )
     print(
-        f"L-BFGS-B (k={kref}): Σσ² {t_greedy_ref:.2f} -> {t_ref:.2f} "
-        f"(success={res.success}, nit={res.nit}, msg={res.message})"
+        f"L-BFGS-B (k={kref}): Σσ² {greedy_ref:.2f} -> {t_ref:.2f} "
+        f"(success={res.success}, nit={res.nit}, snapped={snapped}, "
+        f"used_greedy={used_greedy}, inside={inside_n}/{kref})"
     )
 
     # --- графики
@@ -190,13 +233,36 @@ def main() -> None:
     fig.savefig(FIG / "placement_curve.png", dpi=130)
     plt.close(fig)
 
-    def plot_design(pts: np.ndarray, title: str, fname: str):
+    def plot_design(pts: np.ndarray, title: str, fname: str, label: str):
         design = np.vstack([xy, pts])
-        var = variance_field(design, grid, s, lam).reshape(GX.shape)
+        var_full = variance_field(design, grid_full, s, lam)
+        var_plot = np.where(mask, var_full, np.nan).reshape(shape)
+        gx = np.unique(grid_full[:, 0])
+        gy = np.unique(grid_full[:, 1])
+        gxx, gyy = np.meshgrid(gx, gy)
         fig, ax = plt.subplots(figsize=(8.5, 7))
-        cf = ax.contourf(GX, GY, var, levels=18, cmap="magma")
+        cf = ax.contourf(gxx, gyy, var_plot, levels=18, cmap="magma")
         fig.colorbar(cf, ax=ax, label="σ²(x) после добавления")
-        ax.scatter(xy[:, 0], xy[:, 1], c="white", edgecolor="k", s=42, label="существующие", zorder=3)
+        if polygons is not None:
+            for poly in polygons:
+                for ring in poly:
+                    ax.plot(
+                        ring[:, 0],
+                        ring[:, 1],
+                        color="#38bdf8",
+                        lw=1.2,
+                        ls="--",
+                        zorder=2,
+                    )
+        ax.scatter(
+            xy[:, 0],
+            xy[:, 1],
+            c="white",
+            edgecolor="k",
+            s=42,
+            label="существующие",
+            zorder=3,
+        )
         ax.scatter(
             pts[:, 0],
             pts[:, 1],
@@ -204,7 +270,7 @@ def main() -> None:
             marker="*",
             s=220,
             edgecolor="k",
-            label="новые (жадный+L-BFGS-B)",
+            label=label,
             zorder=4,
         )
         ax.set_title(title)
@@ -216,20 +282,37 @@ def main() -> None:
         fig.savefig(FIG / fname, dpi=130)
         plt.close(fig)
 
-    plot_design(refined, f"Размещение {kref} новых датчиков (уточнённое), Σσ²={t_ref:.1f}", "placement_map.png")
+    plot_design(
+        refined,
+        f"Размещение {kref} новых датчиков (уточнённое), Σσ²={t_ref:.1f}",
+        "placement_map.png",
+        "новые (жадный+L-BFGS-B)",
+    )
     if kref < args.k:
         plot_design(
             chosen_greedy[:kref],
-            f"Жадное размещение {kref} датчиков до уточнения, Σσ²={t_greedy_ref:.1f}",
+            f"Жадное размещение {kref} датчиков до уточнения, Σσ²={greedy_ref:.1f}",
             "placement_map_greedy.png",
+            "новые (жадный)",
         )
 
     # обратное преобразование км -> широта/долгота
-    origin_lat, origin_lon = field["origin_latlon"]
-    lat0, lon0 = float(origin_lat), float(origin_lon)
-    # В project_km lat0/lon0 — средние по снимку; координаты x,y считаны от них.
+    lat0, lon0 = origin_field
     lat_new = lat0 + refined[:, 1] / 110.574
     lon_new = lon0 + refined[:, 0] / (111.320 * np.cos(np.deg2rad(lat0)))
+
+    nearest = []
+    for i, p in enumerate(refined):
+        d = np.linalg.norm(xy - p[None, :], axis=1)
+        j = int(np.argmin(d))
+        nearest.append(
+            {
+                "index": i + 1,
+                "name": rows[j]["name"],
+                "slug": rows[j]["slug"],
+                "dist_km": round(float(d[j]), 2),
+            }
+        )
 
     res_obj = {
         "tag": tag,
@@ -237,20 +320,33 @@ def main() -> None:
         "lambda": lam,
         "n_stations": int(n),
         "k_max": int(args.k),
-        "grid": int(args.grid),
-        "cand_step": int(args.cand_step),
+        "domain": {
+            "kind": args.domain,
+            "grid_n": int(domain["grid_n"]),
+            "cand_step": int(domain["cand_step"]),
+            "pad_km": float(domain["pad_km"]),
+            "inside_points": int(mask.sum()),
+            "candidates": int(len(cand)),
+            "osm_type": (domain["meta"] or {}).get("osm_type"),
+            "osm_id": (domain["meta"] or {}).get("osm_id"),
+            "name": (domain["meta"] or {}).get("display_name"),
+        },
         "total_variance_initial": t0,
         "greedy_history": hist.tolist(),
         "greedy_chosen_xy": chosen_greedy.tolist(),
         "refine_k": int(kref),
-        "refine_obj_before": t_greedy_ref,
-        "refine_obj_after": t_ref,
-        "refine_success": bool(res.success),
+        "refine_obj_before": float(greedy_ref),
+        "refine_obj_after": float(t_ref),
+        "refine_success": bool(res.success) and not used_greedy,
         "refine_nit": int(res.nit),
+        "refine_snapped": int(snapped),
+        "refine_used_greedy": bool(used_greedy),
+        "refine_inside": int(inside_n),
         "refined_xy": refined.tolist(),
         "refined_latlon": np.column_stack([lat_new, lon_new]).tolist(),
+        "refined_nearest": nearest,
         "candidates_xy": cand.tolist(),
-        "origin_latlon": [lat0, lon0],
+        "origin_latlon": [float(lat0), float(lon0)],
     }
     (RES / f"placement_{tag}.json").write_text(
         json.dumps(res_obj, ensure_ascii=False, indent=1), encoding="utf-8"

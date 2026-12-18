@@ -20,6 +20,7 @@ import numpy as np  # noqa: E402
 from scipy.linalg import cho_factor, cho_solve  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from domain import build_domain  # noqa: E402
 from rbf import kernel, project_km  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,19 +37,16 @@ def main() -> None:
     rows = list(csv.DictReader((DATA / f"snapshot_{tag}.csv").open(encoding="utf-8")))
     lat = np.array([float(r["lat"]) for r in rows])
     lon = np.array([float(r["lon"]) for r in rows])
-    x, yk, _ = project_km(lat, lon)
+    x, yk, origin = project_km(lat, lon)
     xy = np.column_stack([x, yk])
     n = len(xy)
 
-    pad = 1.5
-    gx = np.linspace(xy[:, 0].min() - pad, xy[:, 0].max() + pad, 60)
-    gy = np.linspace(xy[:, 1].min() - pad, xy[:, 1].max() + pad, 60)
-    GX, GY = np.meshgrid(gx, gy)
-    grid = np.column_stack([GX.ravel(), GY.ravel()])
-    cand = grid.reshape(60, 60, 2)[::2, ::2].reshape(-1, 2)
+    domain = build_domain(xy, origin, kind="city")
+    grid = domain["grid"]
+    cand = domain["candidates"]
     M = len(grid)
     C = len(cand)
-    print(f"H2b: n={n}, s={s:g}, λ={lam:.3g}, grid={M}, candidates={C}")
+    print(f"H2b: n={n}, s={s:g}, λ={lam:.3g}, grid={M}, candidates={C} (полигон)")
 
     # Все попарные ядра и ядра до сетки — один раз
     Kxx = kernel(xy, xy, s)
@@ -83,7 +81,19 @@ def main() -> None:
 
     rng = np.random.default_rng(42)
     n_rep = 300
-    result = {"tag": tag, "s_km": s, "lambda": lam, "n_rep": n_rep, "by_k": {}}
+    result = {
+        "tag": tag,
+        "s_km": s,
+        "lambda": lam,
+        "n_rep": n_rep,
+        "domain": {
+            "kind": "city",
+            "grid_n": int(domain["grid_n"]),
+            "inside_points": int(domain["mask"].sum()),
+            "candidates": int(C),
+        },
+        "by_k": {},
+    }
     ks = [1, 3, 5, 10]
     for k in ks:
         vals = np.array(

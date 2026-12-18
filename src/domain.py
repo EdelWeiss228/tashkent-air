@@ -1,8 +1,8 @@
 """Граница города Ташкента (OpenStreetMap relation 2216724).
 
 Хранит полигоны в исходных широте/долготе и переводит их в локальные км
-проекции проекта; используется веб-интерфейсом (и при необходимости другими
-скриптами) для домена в границах города.
+проекции проекта; используется всеми скриптами задачи 2, проверками
+чувствительности и веб-интерфейсом для домена в границах города.
 """
 
 from __future__ import annotations
@@ -97,3 +97,118 @@ def boundary_bounds_km(
         float(pts[:, 1].min() - pad_km),
         float(pts[:, 1].max() + pad_km),
     )
+
+
+def _make_grid(
+    bounds: tuple[float, float, float, float], n: int
+) -> tuple[np.ndarray, np.ndarray, tuple[int, int]]:
+    xmin, xmax, ymin, ymax = bounds
+    gx = np.linspace(xmin, xmax, n)
+    gy = np.linspace(ymin, ymax, n)
+    gxx, gyy = np.meshgrid(gx, gy)
+    grid = np.column_stack([gxx.ravel(), gyy.ravel()])
+    return grid, (gxx, gyy), (n, n)
+
+
+def build_city_domain(
+    origin: tuple[float, float],
+    grid_n: int = 80,
+    cand_step: int = 2,
+    pad_km: float = 0.3,
+) -> dict:
+    """Домен в границах города: сетка и кандидаты только внутри полигона.
+
+    origin — (lat0, lon0) той же локальной проекции, что и у станций.
+    Возвращает словарь с full-сеткой (для картинок), маской, сеткой и
+    кандидатами внутри полигона, полигонами в км и границами.
+    """
+    lat0, lon0 = float(origin[0]), float(origin[1])
+    geojson, meta = load_boundary()
+    polygons_ll = geojson_polygons(geojson)
+    polygons_xy = project_boundary(polygons_ll, lat0, lon0)
+    bounds = boundary_bounds_km(polygons_xy, pad_km)
+    grid_full, mesh, shape = _make_grid(bounds, grid_n)
+    mask = points_in_polygons(grid_full, polygons_xy)
+    grid = grid_full[mask]
+    cand_full = grid_full.reshape(grid_n, grid_n, 2)[
+        ::cand_step, ::cand_step
+    ].reshape(-1, 2)
+    candidates = cand_full[points_in_polygons(cand_full, polygons_xy)]
+    return {
+        "kind": "city",
+        "geojson": geojson,
+        "meta": meta,
+        "polygons_xy": polygons_xy,
+        "bounds": bounds,
+        "grid_full": grid_full,
+        "mesh": mesh,
+        "shape": shape,
+        "mask": mask,
+        "grid": grid,
+        "candidates": candidates,
+        "pad_km": pad_km,
+        "grid_n": grid_n,
+        "cand_step": cand_step,
+    }
+
+
+def build_rect_domain(
+    stations_xy: np.ndarray,
+    grid_n: int = 60,
+    cand_step: int = 2,
+    pad_km: float = 1.5,
+) -> dict:
+    """Прямоугольный домен bbox станций + pad (для сравнения/старых прогонов)."""
+    xy = np.asarray(stations_xy, dtype=float)
+    bounds = (
+        float(xy[:, 0].min() - pad_km),
+        float(xy[:, 0].max() + pad_km),
+        float(xy[:, 1].min() - pad_km),
+        float(xy[:, 1].max() + pad_km),
+    )
+    grid_full, mesh, shape = _make_grid(bounds, grid_n)
+    cand_full = grid_full.reshape(grid_n, grid_n, 2)[
+        ::cand_step, ::cand_step
+    ].reshape(-1, 2)
+    return {
+        "kind": "rect",
+        "geojson": None,
+        "meta": None,
+        "polygons_xy": None,
+        "bounds": bounds,
+        "grid_full": grid_full,
+        "mesh": mesh,
+        "shape": shape,
+        "mask": np.ones(len(grid_full), dtype=bool),
+        "grid": grid_full,
+        "candidates": cand_full,
+        "pad_km": pad_km,
+        "grid_n": grid_n,
+        "cand_step": cand_step,
+    }
+
+
+def build_domain(
+    stations_xy: np.ndarray,
+    origin: tuple[float, float],
+    kind: str = "city",
+    grid_n: int | None = None,
+    cand_step: int = 2,
+    pad_km: float | None = None,
+) -> dict:
+    """Единая точка входа: kind='city' (полигон) или 'rect' (bbox станций)."""
+    if kind == "city":
+        return build_city_domain(
+            origin,
+            grid_n=grid_n or 80,
+            cand_step=cand_step,
+            pad_km=0.3 if pad_km is None else pad_km,
+        )
+    if kind == "rect":
+        return build_rect_domain(
+            stations_xy,
+            grid_n=grid_n or 60,
+            cand_step=cand_step,
+            pad_km=1.5 if pad_km is None else pad_km,
+        )
+    raise ValueError(f"Неизвестный тип домена: {kind}")

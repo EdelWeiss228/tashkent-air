@@ -8,8 +8,10 @@ H4:
 - как меняется обусловленность Φ, если не объединить дубль 110 school.
 
 H5:
-- жадное размещение k=5 при отступах сетки pad = 0, 0.5, 1.5, 2.5, 4.0 км;
-- сравнение выбранных точек и значения Σσ² на общей референсной сетке pad=1.5.
+- сравнение городского полигона с прямоугольными доменами bbox + pad
+  (80×80, k=5, greedy);
+- сколько выбранных точек лежит вне города и значение Σσ² на общей городской
+  сетке.
 
 Запуск: .venv/bin/python src/sensitivity_checks.py
 """
@@ -24,6 +26,7 @@ import numpy as np  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_field as rf  # noqa: E402
+from domain import build_domain, points_in_polygons  # noqa: E402
 from rbf import (  # noqa: E402
     kernel,
     loo_tikhonov,
@@ -129,60 +132,67 @@ def main() -> None:
         f"school={preds_u[i1, 0] - y_u[i1]:+.2f}, school_2={preds_u[i2, 0] - y_u[i2]:+.2f}"
     )
 
-    # ---------------- H5: pad sensitivity ----------------
-    print("\nH5: чувствительность к отступу сетки (k=5, greedy):")
-    # референсная сетка pad=1.5 для сравнения дизайнов
-    def make_grid(pad):
-        gx = np.linspace(xy[:, 0].min() - pad, xy[:, 0].max() + pad, 60)
-        gy = np.linspace(xy[:, 1].min() - pad, xy[:, 1].max() + pad, 60)
-        GX, GY = np.meshgrid(gx, gy)
-        g = np.column_stack([GX.ravel(), GY.ravel()])
-        c = g.reshape(60, 60, 2)[::2, ::2].reshape(-1, 2)
-        return g, c
+    # ---------------- H5: форма домена ----------------
+    print("\nH5: полигон Ташкента vs прямоугольник bbox + pad (k=5, greedy):")
+    city = build_domain(xy, origin, kind="city")
+    ref_grid = city["grid"]
+    ref_polygons = city["polygons_xy"]
+    base_chosen, base_hist = greedy_fast(xy, city["candidates"], ref_grid, S, LAM, 5)
+    var_ref_initial = total_variance(xy, ref_grid, S, LAM)
+    base_var_ref = total_variance(np.vstack([xy, base_chosen]), ref_grid, S, LAM)
 
-    ref_grid, _ = make_grid(PAD0)
-    pads = [0.0, 0.5, 1.5, 2.5, 4.0]
-    results = []
-    base_chosen = None
-    for pad in pads:
-        grid, cand = make_grid(pad)
-        chosen, hist = greedy_fast(xy, cand, grid, S, LAM, 5)
-        if abs(pad - PAD0) < 1e-12:
-            base_chosen = chosen.copy()
+    def hausdorff(a: np.ndarray, b: np.ndarray) -> float:
+        d = np.sqrt(((a[:, None, :] - b[None, :, :]) ** 2).sum(-1))
+        return float(max(d.min(axis=1).max(), d.min(axis=0).max()))
+
+    results = [
+        {
+            "domain": "city",
+            "pad_km": None,
+            "grid_initial_sigma2": float(base_hist[0]),
+            "grid_final_sigma2": float(base_hist[-1]),
+            "frac_remaining": float(base_hist[-1] / base_hist[0]),
+            "sigma2_on_city_grid": float(base_var_ref),
+            "sigma2_city_initial": float(var_ref_initial),
+            "hausdorff_to_city_km": 0.0,
+            "max_dist_to_city_pts_km": 0.0,
+            "chosen_xy": base_chosen.tolist(),
+            "history": base_hist.tolist(),
+            "inside_city": int(len(base_chosen)),
+        }
+    ]
+    print(
+        f"  город (полигон): Σσ²(своя сетка) {base_hist[0]:.1f}→{base_hist[-1]:.1f} "
+        f"({100 * base_hist[-1] / base_hist[0]:.1f}% осталось); на городской сетке {base_var_ref:.2f}"
+    )
+
+    for pad in [0.0, 0.5, 1.5, 2.5, 4.0]:
+        d = build_domain(
+            xy, origin, kind="rect", grid_n=80, cand_step=2, pad_km=pad
+        )
+        chosen, hist = greedy_fast(xy, d["candidates"], d["grid"], S, LAM, 5)
         var_ref = total_variance(np.vstack([xy, chosen]), ref_grid, S, LAM)
-        var_ref_initial = total_variance(xy, ref_grid, S, LAM)
-        results.append(
-            {
-                "pad_km": pad,
-                "grid_initial_sigma2": float(hist[0]),
-                "grid_final_sigma2": float(hist[-1]),
-                "frac_remaining": float(hist[-1] / hist[0]),
-                "sigma2_on_ref_grid": float(var_ref),
-                "sigma2_ref_initial": float(var_ref_initial),
-                "chosen_xy": chosen.tolist(),
-                "history": hist.tolist(),
-            }
-        )
+        dd = np.sqrt(((chosen[:, None, :] - base_chosen[None, :, :]) ** 2).sum(-1)).min(axis=1)
+        rec = {
+            "domain": "rect",
+            "pad_km": pad,
+            "grid_initial_sigma2": float(hist[0]),
+            "grid_final_sigma2": float(hist[-1]),
+            "frac_remaining": float(hist[-1] / hist[0]),
+            "sigma2_on_city_grid": float(var_ref),
+            "sigma2_city_initial": float(var_ref_initial),
+            "hausdorff_to_city_km": hausdorff(chosen, base_chosen),
+            "max_dist_to_city_pts_km": float(dd.max()),
+            "chosen_xy": chosen.tolist(),
+            "history": hist.tolist(),
+            "inside_city": int(points_in_polygons(chosen, ref_polygons).sum()),
+        }
+        results.append(rec)
         print(
-            f"  pad={pad:3.1f} км: Σσ²(своя сетка) {hist[0]:.1f}→{hist[-1]:.1f} "
-            f"({100 * hist[-1] / hist[0]:.1f}% осталось); на общей сетке {var_ref:.2f} "
-            f"(старт {var_ref_initial:.2f})"
-        )
-
-    # сравнение с базовым pad=1.5
-    print("\n  Отличие выбранных точек от pad=1.5 (ближайшее расстояние, км):")
-    for r in results:
-        pts = np.array(r["chosen_xy"])
-        dd = np.sqrt(((pts[:, None, :] - base_chosen[None, :, :]) ** 2).sum(-1)).min(axis=1)
-        r["min_dist_to_pad1.5_pts_km"] = dd.tolist()
-        r["max_dist_to_pad1.5_pts_km"] = float(dd.max())
-        print(
-            f"  pad={r['pad_km']:3.1f}: {[round(float(v), 2) for v in dd]} "
-            f"(median {np.median(dd):.2f}, max {dd.max():.2f})"
-        )
-        print(
-            "    координаты x,y:",
-            [[round(float(a), 2), round(float(b), 2)] for a, b in pts],
+            f"  rect pad={pad:3.1f}: Σσ²(своя сетка) {hist[0]:.1f}→{hist[-1]:.1f} "
+            f"({100 * hist[-1] / hist[0]:.1f}% осталось); на городской сетке {var_ref:.2f}; "
+            f"Хаусдорф к городу {rec['hausdorff_to_city_km']:.2f} км; "
+            f"внутри города {rec['inside_city']}/5"
         )
 
     out = {
@@ -220,7 +230,7 @@ def main() -> None:
             "loo_err_school": float(preds_u[i1, 0] - y_u[i1]),
             "loo_err_school_2": float(preds_u[i2, 0] - y_u[i2]),
         },
-        "pad_sensitivity": results,
+        "domain_sensitivity": results,
     }
     (RES / "sensitivity_checks.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8"

@@ -26,6 +26,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from domain import build_domain  # noqa: E402
 from rbf import kernel, project_km, total_variance  # noqa: E402
 from run_placement import greedy_fast  # noqa: E402
 
@@ -34,9 +35,9 @@ DATA = ROOT / "data" / "processed"
 RES = ROOT / "results"
 TAG = "daily_2026-12-09_2026-12-15"
 K = 5
-PAD = 1.5
-GRID_N = 60
+GRID_N = 80
 CAND_STEP = 2
+PAD = 0.3
 
 
 def load_snapshot_xy(tag: str):
@@ -93,14 +94,9 @@ def main() -> None:
     )
     assert np.allclose(origin, origin_field, atol=1e-12)
 
-    pad = PAD
-    xmin, xmax = xy[:, 0].min() - pad, xy[:, 0].max() + pad
-    ymin, ymax = xy[:, 1].min() - pad, xy[:, 1].max() + pad
-    gx = np.linspace(xmin, xmax, GRID_N)
-    gy = np.linspace(ymin, ymax, GRID_N)
-    GX, GY = np.meshgrid(gx, gy)
-    grid = np.column_stack([GX.ravel(), GY.ravel()])
-    cand = grid.reshape(GRID_N, GRID_N, 2)[::CAND_STEP, ::CAND_STEP].reshape(-1, 2)
+    domain = build_domain(xy, origin, kind="city", grid_n=GRID_N, cand_step=CAND_STEP, pad_km=PAD)
+    grid = domain["grid"]
+    cand = domain["candidates"]
 
     base_greedy, base_hist = greedy_fast(xy, cand, grid, s0, lam0, K)
     base_refined = np.array(placement["refined_xy"], dtype=float)
@@ -165,14 +161,12 @@ def main() -> None:
         # у каждого снимка своя средняя точка проекции; параметры берём из его field json
         fld = json.loads((RES / f"field_{tag}.json").read_text(encoding="utf-8"))
         st, lt = float(fld["best"]["s_km"]), float(fld["best"]["lambda"])
-        # сетка строится от координат снимка (для weekly/monthly своя)
-        xmin_t, xmax_t = xyt[:, 0].min() - pad, xyt[:, 0].max() + pad
-        ymin_t, ymax_t = xyt[:, 1].min() - pad, xyt[:, 1].max() + pad
-        gxt = np.linspace(xmin_t, xmax_t, GRID_N)
-        gyt = np.linspace(ymin_t, ymax_t, GRID_N)
-        GXt, GYt = np.meshgrid(gxt, gyt)
-        grid_t = np.column_stack([GXt.ravel(), GYt.ravel()])
-        cand_t = grid_t.reshape(GRID_N, GRID_N, 2)[::CAND_STEP, ::CAND_STEP].reshape(-1, 2)
+        # сетка строится в границах города, но от проекции своего снимка
+        domain_t = build_domain(
+            xyt, orig_t, kind="city", grid_n=GRID_N, cand_step=CAND_STEP, pad_km=PAD
+        )
+        grid_t = domain_t["grid"]
+        cand_t = domain_t["candidates"]
         chosen_t, hist_t = greedy_fast(xyt, cand_t, grid_t, st, lt, K)
         chosen_ll = xy_to_latlon(chosen_t, orig_t)
         # расстояния в км между lat/lon через локальную проекцию

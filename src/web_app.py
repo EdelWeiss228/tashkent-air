@@ -52,6 +52,8 @@ from rbf import (  # noqa: E402
     loo_tikhonov,
     project_km,
     solve_tikhonov_qr,
+    total_variance,
+    total_variance_and_grad,
     variance_field,
 )
 
@@ -297,33 +299,9 @@ class Model:
             return entry
 
     def _refine_fg(self, z: np.ndarray, k: int, s: float, lam: float):
-        """Значение Σσ² и аналитический градиент по новым точкам."""
+        """Σσ² и аналитический градиент по координатам новых точек."""
         pts = z.reshape(k, 2)
-        design = np.vstack([self.xy, pts])
-        N = len(design)
-        M = len(self.opt_grid)
-
-        Kdd = kernel(design, design, s)
-        A = Kdd + lam * np.eye(N)
-        Kdg = kernel(design, self.opt_grid, s)
-        cf = cho_factor(A, lower=True)
-        W = cho_solve(cf, Kdg)
-        f = float(M - np.sum(Kdg * W))
-
-        # S = A^{-1} B B^T A^{-1} = W W^T
-        S = W @ W.T
-        KW = Kdg * W
-        sumKW = KW.sum(axis=1)
-        weighted_grid = KW @ self.opt_grid
-        term1 = sumKW[:, None] * design - weighted_grid
-
-        SK = S * Kdd
-        np.fill_diagonal(SK, 0.0)
-        rowsum = SK.sum(axis=1)
-        term2 = -(rowsum[:, None] * design - SK @ design)
-
-        grad = (2.0 / (s * s)) * (term1 + term2)
-        return f, grad[len(self.xy):].ravel()
+        return total_variance_and_grad(self.xy, pts, self.opt_grid, s, lam)
 
     def get_refined(self, s: float, lam: float, k: int, greedy: dict) -> dict:
         s_n, lam_n = self.normalize_params(s, lam)
@@ -350,13 +328,35 @@ class Model:
             options={"maxiter": REFINE_MAXITER, "ftol": 1e-10},
         )
         pts = np.asarray(res.x, dtype=float).reshape(k, 2)
+        inside_mask = points_in_polygons(pts, self.polygons_xy)
+        snapped = int((~inside_mask).sum())
+        if snapped:
+            # L-BFGS-B видит только прямоугольные bounds; точки, вышедшие
+            # за полигон, возвращаем в ближайшего кандидата внутри города.
+            for i in np.where(~inside_mask)[0]:
+                d = np.linalg.norm(self.candidates - pts[i], axis=1)
+                pts[i] = self.candidates[int(np.argmin(d))]
+        pure_after = total_variance(
+            np.vstack([self.xy, pts]), self.opt_grid, s_n, lam_n
+        )
+        greedy_after = float(greedy["history"][k])
+        used_greedy = False
+        if not np.isfinite(pure_after) or pure_after >= greedy_after:
+            # проекция не улучшила жадный результат — оставляем жадный
+            pts = np.asarray(greedy["chosen"][:k], dtype=float).copy()
+            pure_after = greedy_after
+            used_greedy = True
+        inside_n = int(points_in_polygons(pts, self.polygons_xy).sum())
         entry = {
             "points": pts,
-            "obj_before": float(greedy["history"][k]),
-            "obj_after": float(res.fun),
-            "success": bool(res.success),
+            "obj_before": greedy_after,
+            "obj_after": float(pure_after),
+            "success": bool(res.success) and not used_greedy,
             "nit": int(getattr(res, "nit", 0)),
             "message": str(getattr(res, "message", "")),
+            "inside": inside_n,
+            "snapped": snapped,
+            "used_greedy": used_greedy,
             "compute_s": time.time() - t_start,
         }
         with self.lock:
@@ -445,6 +445,9 @@ class Model:
                     if refine_info
                     else None
                 ),
+                "inside": refine_info["inside"] if refine_info else None,
+                "snapped": refine_info["snapped"] if refine_info else None,
+                "used_greedy": refine_info["used_greedy"] if refine_info else None,
             },
             "loo_rmse": round(float(greedy["loo_rmse"]), 6),
             "history": [round(float(v), 4) for v in hist],

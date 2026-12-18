@@ -119,6 +119,44 @@ def total_variance(design_xy: np.ndarray, grid_xy: np.ndarray, s: float, lam: fl
     return float(variance_field(design_xy, grid_xy, s, lam).sum())
 
 
+def total_variance_and_grad(
+    stations_xy: np.ndarray,
+    new_pts: np.ndarray,
+    grid_xy: np.ndarray,
+    s: float,
+    lam: float,
+) -> tuple[float, np.ndarray]:
+    """Σσ²(дизайн) и аналитический градиент по координатам новых точек.
+
+    f = M - tr(A^{-1} B Bᵀ), A = K_DD + λI, B = K_DG, W = A^{-1} B,
+    S = W Wᵀ. Для новой точки D_i:
+      ∂f/∂D_i = (2/s²)[Σ_g W_ig K_ig (D_i - G_g)
+                       - Σ_{j≠i} S_ij K_ij (D_i - D_j)].
+    """
+    pts = np.asarray(new_pts, dtype=float).reshape(-1, 2)
+    n0 = len(stations_xy)
+    design = np.vstack([stations_xy, pts])
+    N = len(design)
+    M = len(grid_xy)
+    Kdd = kernel(design, design, s)
+    A = Kdd + lam * np.eye(N)
+    Kdg = kernel(design, grid_xy, s)
+    cf = cho_factor(A, lower=True)
+    W = cho_solve(cf, Kdg)
+    f = float(M - np.sum(Kdg * W))
+    S = W @ W.T
+    KW = Kdg * W
+    sumKW = KW.sum(axis=1)
+    weighted_grid = KW @ grid_xy
+    term1 = sumKW[:, None] * design - weighted_grid
+    SK = S * Kdd
+    np.fill_diagonal(SK, 0.0)
+    rowsum = SK.sum(axis=1)
+    term2 = -(rowsum[:, None] * design - SK @ design)
+    grad = (2.0 / (s * s)) * (term1 + term2)
+    return f, grad[n0:].ravel()
+
+
 def greedy_placement(
     stations_xy: np.ndarray,
     candidates_xy: np.ndarray,

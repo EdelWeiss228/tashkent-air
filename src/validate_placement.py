@@ -27,6 +27,7 @@ import numpy as np  # noqa: E402
 from scipy.linalg import cho_factor, cho_solve  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from domain import build_domain  # noqa: E402
 from rbf import kernel, project_km, total_variance  # noqa: E402
 from run_placement import greedy_fast  # noqa: E402
 
@@ -58,17 +59,13 @@ def main() -> None:
     slugs = [r["slug"] for r in rows]
     print(f"Валидация размещения: {tag}, n={n}, s={s:g}, λ={lam:.3g}")
 
-    # домен и кандидаты — те же, что в run_placement.py
-    pad = 1.5
-    xmin, xmax = xy[:, 0].min() - pad, xy[:, 0].max() + pad
-    ymin, ymax = xy[:, 1].min() - pad, xy[:, 1].max() + pad
-    gx = np.linspace(xmin, xmax, 60)
-    gy = np.linspace(ymin, ymax, 60)
-    GX, GY = np.meshgrid(gx, gy)
-    grid = np.column_stack([GX.ravel(), GY.ravel()])
-    cand = grid.reshape(60, 60, 2)[::2, ::2].reshape(-1, 2)
+    # домен и кандидаты — те же, что в run_placement.py (полигон города)
+    domain = build_domain(xy, origin, kind="city")
+    grid = domain["grid"]
+    cand = domain["candidates"]
+    polygons = domain["polygons_xy"]
     H = kernel(cand, grid, s)  # C × M — одинаков для всех фолдов
-    print(f"Сетка {len(grid)}, кандидатов {len(cand)}")
+    print(f"Сетка {len(grid)}, кандидатов {len(cand)} (полигон Ташкента)")
 
     # NN-расстояния в полной сети
     dmat = np.sqrt(((xy[:, None, :] - xy[None, :, :]) ** 2).sum(-1))
@@ -207,6 +204,9 @@ def main() -> None:
     axes[0].set_ylabel("y, км")
     axes[0].set_aspect("equal")
     axes[0].grid(alpha=0.3)
+    for poly in polygons:
+        for ring in poly:
+            axes[0].plot(ring[:, 0], ring[:, 1], color="#38bdf8", lw=1.0, ls="--")
 
     axes[1].scatter(nn, d, c=np.where(is_sparse, "#d62728", "#1f77b4"), alpha=0.8)
     lim = max(float(nn.max()), float(d.max())) * 1.05
@@ -232,6 +232,9 @@ def main() -> None:
     ax.grid(alpha=0.3)
     ax.set_xlabel("x, км")
     ax.set_ylabel("y, км")
+    for poly in polygons:
+        for ring in poly:
+            ax.plot(ring[:, 0], ring[:, 1], color="#38bdf8", lw=1.0, ls="--")
     ax.set_title("Групповая валидация: скрыты 5 самых изолированных станций")
     ax.legend(fontsize=8)
     fig.tight_layout()
@@ -243,6 +246,12 @@ def main() -> None:
         "n": n,
         "s_km": s,
         "lambda": lam,
+        "domain": {
+            "kind": "city",
+            "grid_n": int(domain["grid_n"]),
+            "inside_points": int(domain["mask"].sum()),
+            "candidates": int(len(cand)),
+        },
         "nn_median_km": nn_median,
         "loo": {
             "rows": loo,
