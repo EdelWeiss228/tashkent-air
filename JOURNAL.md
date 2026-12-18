@@ -1590,6 +1590,14 @@ $(12.71,-10.38)$; расстояние между ними становится 
 команда задачи 2 и примечание о едином домене. Старые значения шагов 0–33 в
 журнале сохранены как история.
 
+**Сервер.** После коммита `c9c5233` каталоги `src/`, `results/`, `figures/` и
+документы синхронизированы на сервер, `web_app.py` перезапущен (PID 60214, лог
+`web.log`). На сервере `/api/health`: `k_max=958`, `domain=tashkent_city_boundary`;
+`/api/state`: k=5 refine 98.5217 (inside=5, snapped=0, used_greedy=false, nit=12),
+k=10 31.5159 (inside=10, nit=23), k=20 6.1404 (inside=20, nit=54), k=959 → 400,
+главная страница 200. Туннель `http://127.0.0.1:8000/` с Mac проверен теми же
+запросами.
+
 **Изменённые файлы.** `src/domain.py`, `src/rbf.py`, `src/run_placement.py`,
 `src/validate_placement.py`, `src/validate_placement_baselines.py`,
 `src/sensitivity_checks.py`, `src/sensitivity_placement.py`, `src/web_app.py`,
