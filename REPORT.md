@@ -627,7 +627,7 @@ cd ~/Projects/tashkent-air
   `figures/placement_map.png`, `figures/placement_map_greedy.png`,
   `figures/validation_loo_placement.png`, `figures/validation_group5.png`,
   `figures/reference_vs_lowcost.png`.
-- **Журнал:** `JOURNAL.md` — полная хронология шагов 0–34, включая отклонённые
+- **Журнал:** `JOURNAL.md` — полная хронология шагов 0–35, включая отклонённые
   источники, тупиковую грубую сетку $s$, отрицательный результат H2, попытку
   штрафа за полигон и разработку веб-интерфейса.
 

@@ -40,7 +40,7 @@
 ```
 proposal.tex / proposal.pdf   — исходное предложение проекта
 REPORT.md                     — семестровый отчёт
-JOURNAL.md                    — журнал шагов 0–34 и воспроизводимые команды
+JOURNAL.md                    — журнал шагов 0–35 и воспроизводимые команды
 src/
   iqair_stream.py             — декодер turbo-stream из ответов IQAir
   fetch_iqair.py              — загрузка станций IQAir (через r.jina.ai) + сборка CSV
